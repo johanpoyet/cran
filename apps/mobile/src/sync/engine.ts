@@ -3,7 +3,7 @@ import { syncPullResultSchema, syncPushResultSchema } from '@cran/shared';
 import { notifyLocalChange } from '../db/changes';
 import type { LocalDatabase } from '../db/types';
 import { apiFetch } from '../lib/api';
-import { applyPull, readCursor } from './apply-pull';
+import { applyPull, markFirstPullDone, readCursor } from './apply-pull';
 import { cacheMissingFoods } from './food-cache';
 import { readBatch, settle } from './queue';
 
@@ -44,6 +44,7 @@ export async function syncNow(db: LocalDatabase): Promise<SyncReport> {
     cursor = page.cursor;
     if (!page.hasMore) break;
   }
+  markFirstPullDone(db);
 
   const cached = await cacheMissingFoods(db);
 

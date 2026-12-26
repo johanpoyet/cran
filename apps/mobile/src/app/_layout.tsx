@@ -24,6 +24,7 @@ import { initSentry, Sentry } from '../lib/sentry';
 import { useSync } from '../sync';
 import { colors, radius, space } from '../theme/tokens';
 import { EmptyState } from '../ui';
+import { useWeekTarget } from '../weight';
 
 initSentry();
 
@@ -55,6 +56,8 @@ function RootLayout() {
   useSync(localDb, authStatus === 'ready' && databaseStatus === 'ready');
   // New weights of Apple Health, once the import is on.
   useHealthImport(localDb, userId, authStatus === 'ready' && databaseStatus === 'ready');
+  // Target of the new week, at its first opening.
+  useWeekTarget(localDb, userId, authStatus === 'ready' && databaseStatus === 'ready');
   // The splash screen stays up until fonts are loaded, the session is known and the local database
   // is migrated and belongs to the signed-in user.
   const ready =

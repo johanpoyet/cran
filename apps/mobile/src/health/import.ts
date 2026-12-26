@@ -1,8 +1,8 @@
 import { localDateKey, WEIGHT_LIMITS_KG } from '@cran/shared';
 import { and, eq, inArray } from 'drizzle-orm';
-import * as Crypto from 'expo-crypto';
 
 import { notifyLocalChange } from '../db/changes';
+import { stableId } from '../db/id';
 import * as schema from '../db/schema';
 import type { LocalDatabase } from '../db/types';
 import {
@@ -37,23 +37,9 @@ export function healthImportEnabled(db: LocalDatabase): boolean {
   return readSince(db) !== null;
 }
 
-/**
- * Id of the weigh-in of a sample: the same on every device and after signing in again, so that the
- * server never holds a sample twice (UUID version 8, from a hash of the user and the sample).
- */
-export async function weighInId(userId: string, uuid: string): Promise<string> {
-  const hash = await Crypto.digestStringAsync(
-    Crypto.CryptoDigestAlgorithm.SHA256,
-    `${userId}:${uuid.toLowerCase()}`,
-  );
-  const variant = ((parseInt(hash.charAt(16), 16) & 0x3) | 0x8).toString(16);
-  return [
-    hash.slice(0, 8),
-    hash.slice(8, 12),
-    `8${hash.slice(13, 16)}`,
-    `${variant}${hash.slice(17, 20)}`,
-    hash.slice(20, 32),
-  ].join('-');
+/** Id of the weigh-in of a sample, the same on every device. */
+export function weighInId(userId: string, uuid: string): Promise<string> {
+  return stableId(`${userId}:${uuid.toLowerCase()}`);
 }
 
 function importable({ weightKg, measuredAt }: HealthWeight, now: Date): boolean {

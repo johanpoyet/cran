@@ -283,33 +283,72 @@ describe('POST /v1/sync/push', () => {
     ]);
   });
 
-  it('refuses the tables written by the server, global foods and unknown tables', async () => {
-    const alice = await signUpUser(app);
-    const target = {
+  describe('weekly targets (S7-5)', () => {
+    const target = (userId: string, overrides: Record<string, unknown> = {}) => ({
       id: newId(),
-      userId: alice.id,
+      userId,
       createdAt: iso(),
       updatedAt: iso(),
       deletedAt: null,
       weekStart: '2026-11-02',
       maintenanceKcal: 2650,
-      targetKcal: 9999,
+      targetKcal: 2900,
       proteinG: 150,
       carbsG: 381,
       fatG: 86,
-      method: 'formula',
+      method: 'adaptive',
       status: 'on_track',
-    };
+      ...overrides,
+    });
+
+    it('accepts the target computed by the phone, once, and gives it back', async () => {
+      const alice = await signUpUser(app);
+      const change = { table: 'weekly_targets', row: target(alice.id) };
+
+      expect((await pushed(alice.cookie, [change])).accepted).toEqual([change.row.id]);
+      expect((await pushed(alice.cookie, [change])).accepted).toEqual([change.row.id]);
+
+      const { changes } = await pulled(alice.cookie);
+      expect(changes.filter(({ table }) => table === 'weekly_targets')).toEqual([change]);
+    });
+
+    it("refuses another user's target, a second one for a week and a week starting on a Tuesday", async () => {
+      const alice = await signUpUser(app);
+      const bob = await signUpUser(app);
+      const first = target(alice.id);
+      await pushed(alice.cookie, [{ table: 'weekly_targets', row: first }]);
+      const second = target(alice.id);
+      const tuesday = target(alice.id, { weekStart: '2026-11-10' });
+      const stolen = { ...first, updatedAt: iso(1000), targetKcal: 1000 };
+
+      const own = await pushed(alice.cookie, [
+        { table: 'weekly_targets', row: second },
+        { table: 'weekly_targets', row: tuesday },
+      ]);
+      expect(own.rejected).toEqual([
+        { id: second.id, reason: 'conflict' },
+        { id: tuesday.id, reason: 'invalid' },
+      ]);
+      const taken = await pushed(bob.cookie, [
+        { table: 'weekly_targets', row: stolen },
+        { table: 'weekly_targets', row: { ...stolen, userId: bob.id } },
+      ]);
+      expect(taken.rejected.map(({ reason }) => reason)).toEqual(['forbidden', 'forbidden']);
+      const { changes } = await pulled(bob.cookie);
+      expect(changes.filter(({ table }) => table === 'weekly_targets')).toEqual([]);
+    });
+  });
+
+  it('refuses global foods and unknown tables', async () => {
+    const alice = await signUpUser(app);
     const ciqual = userFood(alice.id, { source: 'ciqual', sourceRef: '9104' });
 
     const result = await pushed(alice.cookie, [
-      { table: 'weekly_targets', row: target },
       { table: 'foods', row: ciqual },
       { table: 'progress_photos', row: { id: 'photo' } },
     ]);
 
     expect(result.rejected).toEqual([
-      { id: target.id, reason: 'read_only' },
       { id: ciqual.id, reason: 'forbidden' },
       { id: 'photo', reason: 'unknown_table' },
     ]);

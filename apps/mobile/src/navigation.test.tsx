@@ -70,6 +70,11 @@ jest.mock('./weight/period', () => ({
   readPeriod: jest.fn(() => 'quarter'),
 }));
 jest.mock('./weight/target', () => ({ readWeekTarget: jest.fn(() => null) }));
+jest.mock('./weight/target-notice', () => ({
+  readTargetNotice: jest.fn(() => null),
+  closeTargetNotice: jest.fn(),
+}));
+jest.mock('./weight/use-week-target', () => ({ useWeekTarget: jest.fn() }));
 jest.mock('./journal/today', () => ({
   readToday: jest.fn(() => ({ target: null, eaten: {}, meals: [] })),
 }));

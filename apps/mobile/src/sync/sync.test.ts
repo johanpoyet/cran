@@ -15,7 +15,8 @@ import { basmati } from '../test/foods';
 import { createLocalDatabase } from '../test/local-database';
 import { insertProfile, me } from '../test/me';
 import { curry, foods as recipeFoods } from '../test/recipes';
-import { applyPull, readCursor } from './apply-pull';
+import { insertWeekTarget } from '../test/targets';
+import { applyPull, firstPullDone, readCursor } from './apply-pull';
 import { syncNow } from './engine';
 import { cacheMissingFoods, missingFoodIds } from './food-cache';
 import { MAX_ATTEMPTS, pendingCount, readBatch, settle } from './queue';
@@ -126,6 +127,18 @@ describe('queue', () => {
     expect(pendingCount(db)).toBe(1);
     refuse();
     expect(pendingCount(db)).toBe(0);
+  });
+
+  it('keeps a weekly target until the API accepts it', () => {
+    insertWeekTarget(db, alice, '2026-11-02', 2900);
+    for (let attempt = 0; attempt <= MAX_ATTEMPTS; attempt += 1) {
+      const batch = readBatch(db);
+      settle(db, batch, {
+        accepted: [],
+        rejected: batch.map(({ id }) => ({ id, reason: 'read_only' })),
+      });
+    }
+    expect(queue()).toEqual([{ table: 'weekly_targets', version: 1 }]);
   });
 
   it('forgets a queued row that no longer exists', () => {
@@ -311,6 +324,17 @@ describe('syncNow between two phones', () => {
 
     expect(readMealEntries(db, alice, '2026-11-03', 'lunch')[0]?.grams).toBe(200);
     expect(readMealEntries(other, alice, '2026-11-03', 'lunch')[0]?.grams).toBe(200);
+  });
+
+  it('knows when the whole history of the server was received', async () => {
+    const fetch = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network'));
+    await expect(syncNow(db)).rejects.toThrow();
+    expect(firstPullDone(db)).toBe(false);
+
+    const server = createFakeSyncServer();
+    fetch.mockImplementation(server.fetch);
+    await syncNow(db);
+    expect(firstPullDone(db)).toBe(true);
   });
 
   it('fails when the server cannot be reached, keeping the queue', async () => {

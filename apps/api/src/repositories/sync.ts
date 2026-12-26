@@ -1,6 +1,5 @@
 import {
   isSyncTable,
-  PULL_ONLY_TABLES,
   SYNC_MAX_CLOCK_SKEW_MS,
   SYNC_TABLES,
   type SyncPullResult,
@@ -121,7 +120,6 @@ type Outcome = { accepted: true } | { accepted: false; reason: SyncRejectReason 
  */
 export function createSyncRepository(db: AppDatabase, now: () => Date = () => new Date()) {
   async function apply(userId: string, name: SyncTable, input: Values): Promise<Outcome> {
-    if (PULL_ONLY_TABLES.includes(name)) return { accepted: false, reason: 'read_only' };
     const parsed = syncRowSchemas[name].safeParse(input);
     if (!parsed.success) return { accepted: false, reason: 'invalid' };
     const row = parsed.data as Values & { id: string; updatedAt: string };

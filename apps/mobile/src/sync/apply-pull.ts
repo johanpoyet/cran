@@ -8,6 +8,7 @@ import { fromWire, LOCAL_TABLES } from './tables';
 
 const APPLYING = 'applying_pull';
 const CURSOR = 'sync_cursor';
+const COMPLETE = 'first_pull_done';
 
 export function readCursor(db: LocalDatabase): number {
   const row = db
@@ -16,6 +17,21 @@ export function readCursor(db: LocalDatabase): number {
     .where(eq(schema.localMeta.key, CURSOR))
     .get();
   return row ? Number(row.value) : 0;
+}
+
+/** Everything the server held was received once: before that, the local history has holes. */
+export function firstPullDone(db: LocalDatabase): boolean {
+  return (
+    db
+      .select({ key: schema.localMeta.key })
+      .from(schema.localMeta)
+      .where(eq(schema.localMeta.key, COMPLETE))
+      .get() !== undefined
+  );
+}
+
+export function markFirstPullDone(db: LocalDatabase): void {
+  db.insert(schema.localMeta).values({ key: COMPLETE, value: '1' }).onConflictDoNothing().run();
 }
 
 /**
