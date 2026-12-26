@@ -3,18 +3,21 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
-import { signOut } from '../../auth';
+import { signOut, useSessionUserId } from '../../auth';
 import { countPhotos } from '../../body';
 import { localDb } from '../../db';
+import { RemindersCard } from '../../reminders';
 import { pendingCount, requestSync } from '../../sync';
 import { Card, EmptyState, ListRow, PrimaryButton, Screen } from '../../ui';
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
+  const userId = useSessionUserId() ?? '';
   const [signingOut, setSigningOut] = useState(false);
   return (
     <Screen title={t('profile.title')}>
       <EmptyState message={t('profile.empty')} />
+      <RemindersCard userId={userId} />
       {/* Stays here when the "Objectifs" screen is built (S8): links to the recipes and export. */}
       <Card>
         <ListRow

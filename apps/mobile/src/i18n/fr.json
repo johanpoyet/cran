@@ -259,6 +259,36 @@
     "empty": "Ton rythme, tes macros et tes rappels se régleront ici.",
     "recipes": "Mes recettes"
   },
+  "reminders": {
+    "meal": {
+      "title": "Rappel repas",
+      "subtitle": "Si rien de saisi à {{time}}",
+      "notificationTitle": "Rien de saisi aujourd’hui",
+      "notificationBody": "Ajoute ce que tu as mangé, ça prend quelques secondes."
+    },
+    "weighIn": {
+      "title": "Rappel pesée",
+      "subtitle": "Après 7 jours sans pesée, à {{time}}",
+      "notificationTitle": "C’est le jour de la pesée",
+      "notificationBody": "À jeun, avant le petit-déjeuner : ta tendance restera à jour."
+    },
+    "weeklyReview": {
+      "title": "Bilan du dimanche",
+      "subtitle": "Résumé de la semaine à {{time}}",
+      "notificationTitle": "Ton bilan de la semaine",
+      "notificationBody": "Regarde tes calories, tes protéines et ton rythme dans le journal."
+    },
+    "editHint": "Changer l’heure de ce rappel",
+    "offText": "Les notifications de Cran ne sont pas autorisées sur cet iPhone : aucun rappel n’arrivera.",
+    "allow": "Autoriser les notifications",
+    "openSettings": "Ouvrir les réglages",
+    "close": "Fermer",
+    "time": "Heure",
+    "timeHint": "Par exemple 8h ou 14h30",
+    "save": "Enregistrer",
+    "invalidTime": "Écris l’heure comme 14h30.",
+    "error": "Le rappel n’a pas pu être enregistré. Réessaie."
+  },
   "add": {
     "title": "Ajouter un aliment",
     "close": "Fermer",

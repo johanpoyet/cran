@@ -1,1 +1,1 @@
-export { setWaterGoal } from './settings';
+export { readReminders, setReminder, setWaterGoal } from './settings';

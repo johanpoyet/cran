@@ -21,6 +21,7 @@ import { useAuthStatus, useSessionUserId } from '../auth';
 import { localDb, useLocalDatabase } from '../db';
 import { useHealthImport } from '../health';
 import { initSentry, Sentry } from '../lib/sentry';
+import { useReminders, useReminderTap } from '../reminders';
 import { useSync } from '../sync';
 import { colors, radius, space } from '../theme/tokens';
 import { EmptyState } from '../ui';
@@ -58,6 +59,8 @@ function RootLayout() {
   useHealthImport(localDb, userId, authStatus === 'ready' && databaseStatus === 'ready');
   // Target of the new week, at its first opening.
   useWeekTarget(localDb, userId, authStatus === 'ready' && databaseStatus === 'ready');
+  // Reminders of the coming days, planned again at each change.
+  useReminders(localDb, userId, authStatus, databaseStatus === 'ready');
   // The splash screen stays up until fonts are loaded, the session is known and the local database
   // is migrated and belongs to the signed-in user.
   const ready =
@@ -66,6 +69,9 @@ function RootLayout() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
+
+  // A reminder touched opens its screen, once the app can show it.
+  useReminderTap(ready && authStatus === 'ready' && databaseStatus === 'ready');
 
   if (authStatus === 'loading' || !ready) return null;
   if (databaseStatus === 'error') {
@@ -98,6 +104,7 @@ function RootLayout() {
             <Stack.Screen name="quick-add" options={SHEET} />
             <Stack.Screen name="water" options={SHEET} />
             <Stack.Screen name="weigh-in" options={SHEET} />
+            <Stack.Screen name="reminder/[kind]" options={SHEET} />
             <Stack.Screen name="weight/measurement" options={SHEET} />
             <Stack.Screen name="weight/body" />
             <Stack.Screen name="weight/compare" />

@@ -68,6 +68,8 @@ jest.mock('./body/photos', () => ({
   ...jest.requireActual<object>('./body/photos'),
   countPhotos: jest.fn(() => 0),
 }));
+jest.mock('./profile/settings', () => ({ readReminders: jest.fn(() => null) }));
+jest.mock('./reminders/use-reminders', () => ({ useReminders: jest.fn() }));
 jest.mock('./health/use-health-import', () => ({ useHealthImport: jest.fn() }));
 jest.mock('./health/import', () => ({ healthImportEnabled: jest.fn(() => false) }));
 jest.mock('./weight/weigh-ins', () => ({ readWeighIns: jest.fn(() => []) }));

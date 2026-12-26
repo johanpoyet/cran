@@ -23,7 +23,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'cran',
   owner: 'johanpoyet',
   scheme: 'cran',
-  version: '0.2.0',
+  version: '0.3.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/icon.png',
@@ -56,6 +56,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         recordAudioAndroid: false,
       },
     ],
+    // Reminders are planned on the phone (S8-1): no push server, so no push capability.
+    ['expo-notifications', { enableRemoteNotifications: false }],
     [
       '@kingstinct/react-native-healthkit',
       {

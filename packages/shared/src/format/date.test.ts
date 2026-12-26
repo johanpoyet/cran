@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  formatClock,
   formatDayLabel,
   formatDayRange,
   formatMonth,
@@ -68,5 +69,12 @@ describe('formatDayRange and formatWeekday', () => {
 
   it('writes a day of the list', () => {
     expect(formatWeekday(new Date(2026, 9, 25))).toBe('Dimanche 25');
+  });
+});
+
+describe('formatClock', () => {
+  it('leaves out the minutes of a full hour', () => {
+    expect(formatClock('14:00')).toBe('14h');
+    expect(formatClock('08:30')).toBe('8h30');
   });
 });

@@ -14,6 +14,16 @@ jest.mock('./src/body/photo-files', () => ({
   deleteAllPhotoFiles: jest.fn(),
 }));
 
+// The notifications are native: refused by default.
+jest.mock('./src/reminders/client', () => ({
+  reminderPermission: jest.fn(() => Promise.resolve('denied')),
+  requestReminderPermission: jest.fn(() => Promise.resolve('denied')),
+  scheduleReminders: jest.fn(() => Promise.resolve()),
+  cancelReminders: jest.fn(() => Promise.resolve()),
+  useTappedReminder: jest.fn(() => null),
+  clearTappedReminder: jest.fn(),
+}));
+
 // Apple Health is native: absent by default, as on a device without it.
 jest.mock('./src/health/client', () => ({
   healthAvailable: jest.fn(() => false),

@@ -2,13 +2,13 @@
 
 ## Sprint en cours : S8 — Rappels, widget, réglages
 
-| Story                                    | État    | PR  |
-| ---------------------------------------- | ------- | --- |
-| S8-1 Rappels locaux                      | à faire |     |
-| S8-2 Widget iOS                          | à faire |     |
-| S8-3 Écran Objectifs                     | à faire |     |
-| S8-4 Export CSV et suppression du compte | à faire |     |
-| S8-5 Pages légales                       | à faire |     |
+| Story                                    | État     | PR                    |
+| ---------------------------------------- | -------- | --------------------- |
+| S8-1 Rappels locaux                      | en revue | `feat/S8-1-reminders` |
+| S8-2 Widget iOS                          | à faire  |                       |
+| S8-3 Écran Objectifs                     | à faire  |                       |
+| S8-4 Export CSV et suppression du compte | à faire  |                       |
+| S8-5 Pages légales                       | à faire  |                       |
 
 ## Sprints terminés
 
@@ -395,6 +395,14 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - ajouts sans maquette : historique des mesures (pour corriger ou supprimer), écran de prise de vue, photo en grand, comparaison avec choix des deux dates ;
   - le texte d'autorisation de l'appareil photo mentionne désormais les photos d'évolution : visible au prochain build iOS seulement.
 - **2026-12-26 · S7-7 vérifiée sur iPhone** : checklist de 9 points validée par Johan, appareil photo et stockage des photos compris, PR #53 mergée.
+- **2026-12-26 · Rappels locaux (S8-1)** : rappel de pesée après 7 jours sans pesée, puis chaque matin, au lieu de « Chaque matin » (maquette) ; un seul build iOS pour S8-1 et S8-2 : décisions de Johan.
+  - l'app passe en version 0.3.0 : le module de notifications est natif, une mise à jour `eas update` faite depuis cette branche n'atteint donc plus l'app 0.2.0 installée, qui planterait ;
+  - le téléphone ne peut rien vérifier au moment où un rappel part : les rappels sont planifiés un par un sur 14 jours, et recalculés au lancement, au retour dans l'app et à chaque changement local. Sans ouvrir l'app pendant 14 jours, ils s'arrêtent ;
+  - une saisie ou une pesée faite sur un autre téléphone n'annule un rappel qu'après une synchro sur celui-ci ;
+  - rappel repas : « rien de saisi » porte sur toute la journée, petit-déjeuner compris ;
+  - toucher un rappel ouvre la feuille d'ajout, la pesée ou le journal ; toucher son texte dans « Objectifs » change son heure ;
+  - l'autorisation se demande depuis la carte des rappels (onglet Objectifs), pas au lancement ; `enableRemoteNotifications: false`, car aucun serveur n'envoie de notification ;
+  - la déconnexion annule tous les rappels du téléphone.
 
 ## Rétros
 
