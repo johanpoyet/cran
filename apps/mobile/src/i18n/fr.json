@@ -43,6 +43,18 @@
     "editHint": "Modifier ou supprimer cette pesée",
     "more": "Voir plus de pesées"
   },
+  "health": {
+    "title": "Pesées automatiques",
+    "text": "Reprends tes pesées des 90 derniers jours, puis les nouvelles à chaque ouverture. Cran lit seulement ton poids.",
+    "import": "Importer depuis Apple Santé",
+    "doneTitle": "Apple Santé est relié",
+    "done_one": "{{count}} pesée importée.",
+    "done_other": "{{count}} pesées importées.",
+    "noneTitle": "Aucune pesée trouvée",
+    "none": "Si tu as des pesées dans Apple Santé, vérifie que Cran peut les lire : app Santé, ta photo de profil, Apps, Cran, puis active Poids. Les prochaines arriveront ici.",
+    "errorTitle": "Import impossible",
+    "error": "Apple Santé n’a pas pu être lu. Réessaie plus tard."
+  },
   "weighIn": {
     "title": "Nouvelle pesée",
     "editTitle": "Modifier la pesée",

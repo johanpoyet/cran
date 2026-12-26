@@ -7,13 +7,14 @@ import { View } from 'react-native';
 
 import { useSessionUserId } from '../../auth';
 import { localDb, useLocalQuery } from '../../db';
+import { HealthCard } from '../../health';
 import { Chip, EmptyState, LinkButton, ListRow, Screen, Text } from '../../ui';
 import { dayLabel, readWeighIns } from '../../weight';
 
 const PAGE = 30;
 
-// "Poids" (mockup 21): "+ Pesée" and the list of weigh-ins (S7-1), touch one to change it. The
-// trend and the adaptive target come with S7-4.
+// "Poids" (mockup 21): "+ Pesée" and the list of weigh-ins (S7-1), touch one to change it, and
+// the import from Apple Health until it is on (S7-2). The trend and the adaptive target come with S7-4.
 export default function WeightScreen() {
   const { t } = useTranslation();
   const userId = useSessionUserId() ?? '';
@@ -36,6 +37,7 @@ export default function WeightScreen() {
         />
       }
     >
+      <HealthCard userId={userId} />
       {weighIns.length === 0 ? (
         <EmptyState message={t('weight.empty')} />
       ) : (

@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
-import { colors, control, radius, space, touch } from '../theme/tokens';
+import { colors, type ColorToken, control, radius, space, touch } from '../theme/tokens';
 import { Text } from './text';
 
 export interface PrimaryButtonProps {
@@ -18,6 +18,8 @@ export interface PrimaryButtonProps {
   accessibilityHint?: string;
   /** Icon before the label ("+ Nouvelle recette"), not read by VoiceOver. */
   icon?: LucideIcon;
+  /** Colour of the icon, that of the label by default (pink heart of Apple Health). */
+  iconColor?: ColorToken;
 }
 
 export function PrimaryButton({
@@ -28,6 +30,7 @@ export function PrimaryButton({
   loading = false,
   accessibilityHint,
   icon: Icon,
+  iconColor,
 }: PrimaryButtonProps) {
   const outline = variant === 'outline';
   const soft = variant === 'soft';
@@ -54,7 +57,10 @@ export function PrimaryButton({
       ) : (
         <>
           {Icon ? (
-            <Icon color={dark ? colors.text : colors.onAccent} size={control.iconSize + 2} />
+            <Icon
+              color={colors[iconColor ?? (dark ? 'text' : 'onAccent')]}
+              size={control.iconSize + 2}
+            />
           ) : null}
           <Text variant="body" weight={700} color={dark ? 'text' : 'onAccent'} align="center">
             {label}

@@ -1,11 +1,16 @@
 import { PROFILE_LIMITS, WEIGHT_LIMITS_KG } from '@cran/shared';
 import { router } from 'expo-router';
+import { Heart } from 'lucide-react-native';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 
+import { localDb } from '../../db';
+import { enableHealthImport, healthAvailable, latestHealthWeight } from '../../health';
+import { Sentry } from '../../lib/sentry';
 import { OnboardingHeader, useOnboarding } from '../../onboarding';
 import { space } from '../../theme/tokens';
-import { Card, Overline, RulerPicker, StepScreen } from '../../ui';
+import { Card, Overline, PrimaryButton, RulerPicker, StepScreen } from '../../ui';
 
 const weightFormat = new Intl.NumberFormat('fr-FR', {
   minimumFractionDigits: 1,
@@ -15,6 +20,24 @@ const weightFormat = new Intl.NumberFormat('fr-FR', {
 export default function BodyStep() {
   const { t } = useTranslation();
   const { answers, update } = useOnboarding();
+  const [available] = useState(healthAvailable);
+  const [loading, setLoading] = useState(false);
+
+  /** Fills the weight in; the next weights will be imported once in the app (S7-2). */
+  async function importWeight() {
+    setLoading(true);
+    try {
+      await enableHealthImport(localDb);
+      const weightKg = await latestHealthWeight();
+      if (weightKg === null) Alert.alert(t('health.noneTitle'), t('health.none'));
+      else update({ weightKg: Math.round(weightKg * 10) / 10 });
+    } catch (error) {
+      Sentry.captureException(error);
+      Alert.alert(t('health.errorTitle'), t('health.error'));
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <StepScreen
@@ -58,6 +81,16 @@ export default function BodyStep() {
           }}
         />
       </Card>
+      {available ? (
+        <PrimaryButton
+          variant="outline"
+          icon={Heart}
+          iconColor="health"
+          label={t('health.import')}
+          loading={loading}
+          onPress={() => void importWeight()}
+        />
+      ) : null}
     </StepScreen>
   );
 }

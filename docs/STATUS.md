@@ -2,15 +2,15 @@
 
 ## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État     | PR                    |
-| ----------------------------------- | -------- | --------------------- |
-| S7-1 Pesées                         | en cours | `feat/S7-1-weigh-ins` |
-| S7-2 Apple Santé / Health Connect   | à faire  |                       |
-| S7-3 Calculs                        | à faire  |                       |
-| S7-4 Écran Poids                    | à faire  |                       |
-| S7-5 Recalcul du lundi              | à faire  |                       |
-| S7-6 Journal                        | à faire  |                       |
-| S7-7 Mensurations et photos locales | à faire  |                       |
+| Story                               | État     | PR                       |
+| ----------------------------------- | -------- | ------------------------ |
+| S7-1 Pesées                         | terminée | #47                      |
+| S7-2 Apple Santé / Health Connect   | en cours | `feat/S7-2-apple-health` |
+| S7-3 Calculs                        | à faire  |                          |
+| S7-4 Écran Poids                    | à faire  |                          |
+| S7-5 Recalcul du lundi              | à faire  |                          |
+| S7-6 Journal                        | à faire  |                          |
+| S7-7 Mensurations et photos locales | à faire  |                          |
 
 ## Sprints terminés
 
@@ -333,6 +333,16 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - plusieurs pesées par jour sont gardées ; la tendance prendra la première du matin (S7-3) ;
   - la liste montre 30 pesées, puis 30 de plus à la demande ; la carte de tendance et l'objectif adaptatif arrivent avec S7-4 ;
   - ni migration ni changement d'API : `weigh_ins` se synchronise depuis S4.
+- **2026-12-26 · S7-1 vérifiée sur iPhone** : checklist de 8 points validée par Johan, PR #47 mergée.
+- **2026-12-26 · Apple Santé : choix de Johan** : import proposé dans l'onglet Poids (carte qui disparaît une fois l'import activé) et à l'étape 3 de l'inscription (maquette 04) ; 90 derniers jours à l'activation ; Health Connect reporté ([ADR 0007](adr/0007-apple-sante-avant-health-connect.md)).
+- **2026-12-26 · Apple Santé : détails** :
+  - `@kingstinct/react-native-healthkit` 16 (et `react-native-nitro-modules`), lecture du poids seulement, sans tâche de fond ;
+  - import au lancement et à chaque retour dans l'app, sur 90 jours glissants ;
+  - l'identifiant d'une pesée importée est calculé depuis l'utilisateur et l'échantillon Santé, et sa date de modification est celle de la mesure : pas de doublon entre appareils, et une correction ou une suppression faite dans Cran l'emporte toujours ;
+  - iOS ne dit pas si la lecture a été refusée : sans pesée trouvée, un message explique où l'autoriser ;
+  - une pesée supprimée dans Santé reste dans Cran, où elle se supprime à la main ; une pesée saisie dans Cran et aussi présente dans Santé apparaît deux fois ;
+  - l'activation est propre au téléphone et s'efface à la déconnexion.
+- **2026-12-26 · App en version 0.2.0** : `runtimeVersion` suit la version, donc les mises à jour `eas update` qui utilisent HealthKit n'atteignent pas les builds 0.1.0, qui ne l'ont pas. À refaire à chaque ajout natif.
 
 ## Rétros
 

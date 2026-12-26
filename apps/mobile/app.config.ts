@@ -23,7 +23,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'cran',
   owner: 'johanpoyet',
   scheme: 'cran',
-  version: '0.1.0',
+  version: '0.2.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/icon.png',
@@ -54,6 +54,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           'Cran utilise l’appareil photo pour scanner le code-barres des produits que tu manges.',
         microphonePermission: false,
         recordAudioAndroid: false,
+      },
+    ],
+    [
+      '@kingstinct/react-native-healthkit',
+      {
+        NSHealthShareUsageDescription:
+          'Cran lit ton poids dans Apple Santé pour suivre ta tendance et ajuster ta cible de calories.',
+        // Read only: nothing is ever written to Apple Health.
+        NSHealthUpdateUsageDescription: false,
+        background: false,
       },
     ],
     ...googleSignIn,
