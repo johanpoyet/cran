@@ -1,18 +1,30 @@
 # Avancement
 
-## Sprint en cours : S7 — Poids et objectif adaptatif
+## Sprint en cours : S8 — Rappels, widget, réglages
 
-| Story                               | État     | PR                              |
-| ----------------------------------- | -------- | ------------------------------- |
-| S7-1 Pesées                         | terminée | #47                             |
-| S7-2 Apple Santé / Health Connect   | terminée | #48                             |
-| S7-3 Calculs                        | terminée | #49                             |
-| S7-4 Écran Poids                    | terminée | #50                             |
-| S7-5 Recalcul du lundi              | terminée | #51                             |
-| S7-6 Journal                        | terminée | #52                             |
-| S7-7 Mensurations et photos locales | en revue | `feat/S7-7-measurements-photos` |
+| Story                                    | État    | PR  |
+| ---------------------------------------- | ------- | --- |
+| S8-1 Rappels locaux                      | à faire |     |
+| S8-2 Widget iOS                          | à faire |     |
+| S8-3 Écran Objectifs                     | à faire |     |
+| S8-4 Export CSV et suppression du compte | à faire |     |
+| S8-5 Pages légales                       | à faire |     |
 
 ## Sprints terminés
+
+### S7 — Poids et objectif adaptatif (clos le 2026-12-26)
+
+| Story                               | État | PR  |
+| ----------------------------------- | ---- | --- |
+| S7-1 Pesées                         | fait | #47 |
+| S7-2 Apple Santé                    | fait | #48 |
+| S7-3 Calculs                        | fait | #49 |
+| S7-4 Écran Poids                    | fait | #50 |
+| S7-5 Recalcul du lundi              | fait | #51 |
+| S7-6 Journal                        | fait | #52 |
+| S7-7 Mensurations et photos locales | fait | #53 |
+
+Démo : écrans validés par Johan sur son iPhone (build iOS 0.2.0 pour Apple Santé, puis mises à jour `eas update`, API staging). Le poids se saisit à la main ou vient d'Apple Santé ; la tendance et la courbe marchent avec une pesée par semaine ; le journal résume la semaine et le mois, et permet de corriger un jour passé ; les mensurations se synchronisent et les photos restent hors des serveurs de Cran. Le recalcul du lundi et son bandeau ne sont vérifiés que par des tests : à revoir sur iPhone au premier ajustement réel, le 25 janvier 2027 au plus tôt. Health Connect (Android) est reporté à S9 au plus tôt ([ADR 0007](adr/0007-apple-sante-avant-health-connect.md)).
 
 ### S6 — Recettes et modèles (clos le 2026-12-26)
 
@@ -382,8 +394,15 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - évolution : dernière valeur moins la première ; une mesure commencée plus tard que les autres affiche sa propre date ;
   - ajouts sans maquette : historique des mesures (pour corriger ou supprimer), écran de prise de vue, photo en grand, comparaison avec choix des deux dates ;
   - le texte d'autorisation de l'appareil photo mentionne désormais les photos d'évolution : visible au prochain build iOS seulement.
+- **2026-12-26 · S7-7 vérifiée sur iPhone** : checklist de 9 points validée par Johan, appareil photo et stockage des photos compris, PR #53 mergée.
 
 ## Rétros
+
+### S7 — Poids et objectif adaptatif
+
+- **Bien** : un seul changement natif (Apple Santé), le reste est passé par `eas update` ; les calculs ont été écrits et testés avant leurs écrans ; les choix sans maquette ont été posés à Johan avant de coder ; lire le code natif de l'appareil photo a évité un déclencheur bloqué et des photos mal cadrées, invisibles dans les tests.
+- **À améliorer** : la tendance supposait des pesées fréquentes, alors que Johan se pèse une fois par semaine : règles revues après coup (ADR 0008) ; la courbe à un seul point n'a été vue que sur l'iPhone ; une checklist a été donnée avant la publication de la mise à jour ; toujours pas de captures Maestro.
+- **À essayer** : demander l'usage réel (fréquence, habitudes) avant de fixer une règle de calcul ; tester chaque écran avec 0, 1 et 2 données ; donner la checklist après la publication seulement ; regrouper les changements natifs de S8 (notifications, widget) dans le moins de builds possible, le texte d'autorisation de l'appareil photo en profitera.
 
 ### S6 — Recettes et modèles
 
