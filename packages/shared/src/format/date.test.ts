@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDayLabel, formatTime, parseTime } from './date';
+import { formatDayLabel, formatMonth, formatShortDay, formatTime, parseTime } from './date';
 
 describe('formatDayLabel', () => {
   it('formats a capitalised weekday, day and month', () => {
@@ -36,5 +36,12 @@ describe('parseTime', () => {
 
   it.each(['', '7', '24h00', '7h60', '7h5', 'midi'])('refuses %j', (text) => {
     expect(parseTime(text)).toBeNull();
+  });
+});
+
+describe('formatShortDay and formatMonth', () => {
+  it('writes the labels of the weight screen', () => {
+    expect(formatShortDay(new Date(2026, 9, 14))).toBe('14 oct.');
+    expect(formatMonth(new Date(2026, 11, 1))).toBe('Décembre');
   });
 });

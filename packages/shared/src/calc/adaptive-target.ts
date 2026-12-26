@@ -39,13 +39,13 @@ export function isCompleteDay({ mealCount, markedComplete = false }: IntakeDay):
 }
 
 /** Goal per week for a monthly rate: +1 kg per month is about +0.23 kg per week. */
-export function weeklyGoalKg(rateKgPerMonth: GoalRateKgPerMonth): number {
+export function weeklyGoalKg(rateKgPerMonth: number): number {
   return (rateKgPerMonth * 7) / DAYS_PER_MONTH;
 }
 
 /** On track within ±0.1 kg per week of the goal. */
-export function rateStatus(rateKgPerWeek: number, goal: GoalRateKgPerMonth): RateStatus {
-  const gap = rateKgPerWeek - weeklyGoalKg(goal);
+export function rateStatus(rateKgPerWeek: number, goalKgPerMonth: number): RateStatus {
+  const gap = rateKgPerWeek - weeklyGoalKg(goalKgPerMonth);
   // Tolerates the rounding errors of floating-point numbers on the limit itself.
   if (Math.abs(gap) <= ADAPTIVE_RULES.rateToleranceKg + 1e-9) return 'on_track';
   return gap > 0 ? 'too_fast' : 'too_slow';

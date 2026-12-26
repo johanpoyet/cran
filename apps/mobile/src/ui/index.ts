@@ -51,5 +51,6 @@ export {
 export { TemplateCard, type TemplateCardProps } from './template-card';
 export { Text, type TextProps } from './text';
 export { TextField, type TextFieldProps } from './text-field';
+export { TrendChart, type TrendChartProps } from './trend-chart';
 export { ValueTile, type ValueTileProps } from './value-tile';
 export { WATER_SEGMENTS, WaterCard, type WaterCardProps } from './water-card';

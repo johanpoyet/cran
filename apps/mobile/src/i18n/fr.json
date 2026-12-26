@@ -41,7 +41,33 @@
     "today": "Aujourd’hui",
     "yesterday": "Hier",
     "editHint": "Modifier ou supprimer cette pesée",
-    "more": "Voir plus de pesées"
+    "more": "Voir plus de pesées",
+    "trend": {
+      "title": "Tendance (moyenne 7 j)",
+      "last": "Dernière pesée · {{day}}",
+      "rate": "{{rate}} kg / semaine",
+      "rateGoal": "{{rate}} kg / semaine · objectif {{goal}}",
+      "rateMissing": "Ton rythme s’affichera après une dizaine de jours de pesées.",
+      "on_track": "Dans le rythme",
+      "too_fast": "Trop vite",
+      "too_slow": "Trop lent",
+      "legend": "Fin : brut · Épais : tendance",
+      "chartLabel": "Courbe des 14 derniers jours, tendance de {{from}} à {{to}}",
+      "chartLabelRaw": "Courbe des pesées des 14 derniers jours"
+    },
+    "adaptive": {
+      "title": "Objectif adaptatif",
+      "maintenance": "Maintien estimé",
+      "measured": "sur tes 21 derniers jours",
+      "formula": "selon ton profil",
+      "target": "Cible conseillée",
+      "first": "ta première cible",
+      "unchanged": "inchangée cette semaine",
+      "changed": "{{change}} kcal cette semaine",
+      "month": "{{gain}} kg sur {{goal}} kg",
+      "monthMissing": "à partir de 2 pesées ce mois-ci",
+      "monthLabel": "{{month}} : {{progress}}"
+    }
   },
   "health": {
     "title": "Pesées automatiques",

@@ -36,6 +36,8 @@ export const colors = {
   onAccentSoft: '#4965F6',
   /** Unfilled part of the progress bar on the accent hero card. */
   onAccentTrack: '#6E86F8',
+  /** Thin curve of the raw weigh-ins on the accent hero card. */
+  onAccentLine: '#9AAAFA',
   /** Behind the camera of the scan screen, and while it starts. */
   scanBackdrop: '#1C1F29',
   /** Text, frame and icons over the camera. */
@@ -135,6 +137,12 @@ export const ruler = {
   minorHeight: 28,
   majorHeight: 40,
   cursorHeight: 56,
+} as const;
+
+export const chart = {
+  height: 120,
+  rawStroke: 1.5,
+  trendStroke: 3.5,
 } as const;
 
 export const tabBar = {

@@ -70,3 +70,45 @@ export function weeklyRateKg(weighIns: readonly WeighInPoint[], day: string): nu
   );
   return points.length < TREND_RULES.minRateDays ? null : slope(points) * 7;
 }
+
+export interface TrendPoint {
+  date: string;
+  /** Weigh-in of the day, null without one. */
+  weightKg: number | null;
+  /** 7-day average, null when there are not enough weigh-ins for one. */
+  trendKg: number | null;
+}
+
+/** Weigh-in and trend of each of the `days` days ending on `lastDay`, for the curve. */
+export function trendSeries(
+  weighIns: readonly WeighInPoint[],
+  lastDay: string,
+  days: number,
+): TrendPoint[] {
+  const weights = new Map(dailyWeighIns(weighIns).map(({ date, weightKg }) => [date, weightKg]));
+  return Array.from({ length: days }, (_, index) => {
+    const date = addDays(lastDay, index + 1 - days);
+    const trend = trendOn(weighIns, date);
+    return {
+      date,
+      weightKg: weights.get(date) ?? null,
+      trendKg: trend?.averaged ? trend.weightKg : null,
+    };
+  });
+}
+
+/**
+ * Trend gained since the 1st of the month of `day`, or since the first weigh-in of the month when
+ * none was made in the week before. Null until two different days can be compared.
+ */
+export function monthGainKg(weighIns: readonly WeighInPoint[], day: string): number | null {
+  const firstDay = `${day.slice(0, 7)}-01`;
+  const recent = weighIns.filter(
+    ({ date }) => date >= addDays(firstDay, 1 - TREND_RULES.windowDays) && date <= day,
+  );
+  const [oldest] = dailyWeighIns(recent);
+  if (!oldest) return null;
+  const start = trendOn(recent, oldest.date > firstDay ? oldest.date : firstDay);
+  const end = trendOn(recent, day);
+  return start && end && end.date > start.date ? end.weightKg - start.weightKg : null;
+}

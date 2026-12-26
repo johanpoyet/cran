@@ -6,8 +6,8 @@
 | ----------------------------------- | -------- | ------------------------- |
 | S7-1 Pesées                         | terminée | #47                       |
 | S7-2 Apple Santé / Health Connect   | terminée | #48                       |
-| S7-3 Calculs                        | en revue | `feat/S7-3-adaptive-calc` |
-| S7-4 Écran Poids                    | à faire  |                           |
+| S7-3 Calculs                        | terminée | #49                       |
+| S7-4 Écran Poids                    | en revue | `feat/S7-4-weight-screen` |
 | S7-5 Recalcul du lundi              | à faire  |                           |
 | S7-6 Journal                        | à faire  |                           |
 | S7-7 Mensurations et photos locales | à faire  |                           |
@@ -351,6 +351,13 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - la moindre donnée manquante, rythme compris, garde la cible précédente avec `insufficient_data` ;
   - maintien arrondi à 10 kcal, comme à l'onboarding ;
   - « jour marqué complet » : prévu dans le calcul, mais la spec ne lui donne ni colonne ni écran. À trancher avec Johan avant S7-5 ou S7-6.
+- **2026-12-26 · Écran Poids (S7-4)** :
+  - objectif affiché à +0,23 kg / semaine pour +1 kg par mois (formule de la section 6), et non +0,25 comme sur la maquette ;
+  - trait épais : la moyenne 7 jours de chaque jour, pas une droite ; l'échelle couvre 1 kg au moins, pour ne pas grossir les variations d'eau ;
+  - badge : rythme réel du jour, pas le statut enregistré le lundi ; sans assez de pesées, la carte montre la dernière pesée et ni rythme ni badge ;
+  - progression du mois : tendance du jour moins tendance du 1er, ou de la première pesée du mois s'il n'y en a pas eu dans la semaine d'avant ;
+  - maintien noté « selon ton profil » tant qu'il vient de la formule, « sur tes 21 derniers jours » ensuite ;
+  - la ligne « Mensurations & photos » de la maquette arrive avec S7-7.
 
 ## Rétros
 
