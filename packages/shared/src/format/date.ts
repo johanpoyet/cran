@@ -46,3 +46,21 @@ const monthYearFormat = new Intl.DateTimeFormat('fr-FR', { month: 'short', year:
 export function formatMonthYear(date: Date): string {
   return monthYearFormat.format(date);
 }
+
+const dayMonthFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' });
+
+/** "20 – 26 octobre", "28 septembre – 4 octobre", with the year when it is not the current one. */
+export function formatDayRange(from: Date, to: Date, now: Date): string {
+  const start =
+    from.getMonth() === to.getMonth() ? String(from.getDate()) : dayMonthFormat.format(from);
+  const year = to.getFullYear() === now.getFullYear() ? '' : ` ${String(to.getFullYear())}`;
+  return `${start} – ${dayMonthFormat.format(to)}${year}`;
+}
+
+const weekdayFormat = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric' });
+
+/** "Dimanche 26" */
+export function formatWeekday(date: Date): string {
+  const label = weekdayFormat.format(date);
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}

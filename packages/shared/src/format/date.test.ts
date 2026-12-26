@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import {
   formatDayLabel,
+  formatDayRange,
   formatMonth,
   formatMonthYear,
   formatShortDay,
   formatTime,
+  formatWeekday,
   parseTime,
 } from './date';
 
@@ -51,5 +53,20 @@ describe('formatShortDay and formatMonth', () => {
     expect(formatShortDay(new Date(2026, 9, 14))).toBe('14 oct.');
     expect(formatMonth(new Date(2026, 11, 1))).toBe('Décembre');
     expect(formatMonthYear(new Date(2025, 11, 27))).toBe('déc. 2025');
+  });
+});
+
+describe('formatDayRange and formatWeekday', () => {
+  const now = new Date(2026, 11, 26);
+
+  it('writes a week as in the journal mockup', () => {
+    const range = (from: Date, to: Date) => formatDayRange(from, to, now);
+    expect(range(new Date(2026, 9, 20), new Date(2026, 9, 26))).toBe('20 – 26 octobre');
+    expect(range(new Date(2026, 8, 28), new Date(2026, 9, 4))).toBe('28 septembre – 4 octobre');
+    expect(range(new Date(2025, 11, 22), new Date(2025, 11, 28))).toBe('22 – 28 décembre 2025');
+  });
+
+  it('writes a day of the list', () => {
+    expect(formatWeekday(new Date(2026, 9, 25))).toBe('Dimanche 25');
   });
 });

@@ -13,7 +13,8 @@ export interface MealRowProps {
   value?: string;
   color: ColorToken;
   background: ColorToken;
-  onPress: () => void;
+  /** Left out: the row only shows the meal. */
+  onPress?: () => void;
   accessibilityLabel: string;
   accessibilityHint?: string;
 }
@@ -32,7 +33,9 @@ export function MealRow({
 }: MealRowProps) {
   return (
     <Pressable
-      accessibilityRole="button"
+      accessible
+      accessibilityRole={onPress ? 'button' : 'text'}
+      disabled={!onPress}
       accessibilityLabel={accessibilityLabel}
       {...(accessibilityHint ? { accessibilityHint } : {})}
       onPress={onPress}

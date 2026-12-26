@@ -5,6 +5,8 @@ export {
   type LoggableRecipe,
   type RecipeToAdd,
 } from './add-entries';
+export { EMPTY_MEAL, MEAL_COLORS, STATUS_COLORS } from './colors';
+export { type JournalDay, readFirstDay, readJournalDays } from './days';
 export {
   deleteEntry,
   type Entry,

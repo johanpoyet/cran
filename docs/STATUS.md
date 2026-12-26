@@ -2,15 +2,15 @@
 
 ## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État     | PR                               |
-| ----------------------------------- | -------- | -------------------------------- |
-| S7-1 Pesées                         | terminée | #47                              |
-| S7-2 Apple Santé / Health Connect   | terminée | #48                              |
-| S7-3 Calculs                        | terminée | #49                              |
-| S7-4 Écran Poids                    | terminée | #50                              |
-| S7-5 Recalcul du lundi              | en revue | `feat/S7-5-monday-recalculation` |
-| S7-6 Journal                        | à faire  |                                  |
-| S7-7 Mensurations et photos locales | à faire  |                                  |
+| Story                               | État     | PR                  |
+| ----------------------------------- | -------- | ------------------- |
+| S7-1 Pesées                         | terminée | #47                 |
+| S7-2 Apple Santé / Health Connect   | terminée | #48                 |
+| S7-3 Calculs                        | terminée | #49                 |
+| S7-4 Écran Poids                    | terminée | #50                 |
+| S7-5 Recalcul du lundi              | terminée | #51                 |
+| S7-6 Journal                        | en revue | `feat/S7-6-journal` |
+| S7-7 Mensurations et photos locales | à faire  |                     |
 
 ## Sprints terminés
 
@@ -366,6 +366,12 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - sans assez de données, la ligne de la semaine reprend la cible précédente (`insufficient_data`) et aucun message ne s'affiche ;
   - le message n'accuse le rythme que s'il va dans le sens du changement ; sinon il parle de la dépense mesurée ;
   - le bandeau se ferme avec une croix, sur ce téléphone seulement, et disparaît à la fin de la semaine.
+- **2026-12-26 · S7-5 mergée et publiée** (PR #51) : le bandeau n'est vérifié que par des tests ; à revoir sur iPhone au premier ajustement (25 janvier 2027 au plus tôt).
+- **2026-12-26 · Journal (S7-6)** : vue mois en calendrier coloré et fiche d'un jour passé, décisions de Johan (aucune maquette).
+  - chaque jour est comparé à sa propre cible (cible de la semaine, plus le bonus les jours de séance) : les pointillés suivent cette cible ;
+  - le jour en cours ne compte pas dans le bilan ; les moyennes ne portent que sur les jours avec une saisie ; un jour vide compte comme hors cible ; les jours d'avant la première saisie ne comptent pas ;
+  - poids : rythme par semaine en vue semaine, gain du mois en vue mois ;
+  - la fiche d'un jour permet de modifier ou supprimer un aliment, pas d'en ajouter : la feuille d'ajout n'enregistre que sur le jour même. Ajouter un oubli sur un jour passé serait une story à part.
 
 ## Rétros
 
