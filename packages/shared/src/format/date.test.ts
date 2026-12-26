@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDayLabel, formatTime } from './date';
+import { formatDayLabel, formatTime, parseTime } from './date';
 
 describe('formatDayLabel', () => {
   it('formats a capitalised weekday, day and month', () => {
@@ -20,5 +20,21 @@ describe('formatTime', () => {
     [new Date(2026, 9, 27, 0, 5), '0h05'],
   ])('writes %s as %s', (date, expected) => {
     expect(formatTime(date)).toBe(expected);
+  });
+});
+
+describe('parseTime', () => {
+  it.each([
+    ['7h52', 7, 52],
+    ['07:05', 7, 5],
+    [' 7 H 52 ', 7, 52],
+    ['7h', 7, 0],
+    ['23h59', 23, 59],
+  ])('reads %j', (text, hours, minutes) => {
+    expect(parseTime(text)).toEqual({ hours, minutes });
+  });
+
+  it.each(['', '7', '24h00', '7h60', '7h5', 'midi'])('refuses %j', (text) => {
+    expect(parseTime(text)).toBeNull();
   });
 });

@@ -19,6 +19,8 @@ export interface StepperProps {
   step?: number;
   /** Text of the value ("3 L"); the number itself by default. */
   format?: (value: number) => string;
+  /** Size of the value: "lead" for a text ("Mardi 27 octobre"). */
+  valueVariant?: 'display' | 'lead';
 }
 
 // Big number with − and + buttons (year of birth).
@@ -33,6 +35,7 @@ export function Stepper({
   caption,
   step = 1,
   format = String,
+  valueVariant = 'display',
 }: StepperProps) {
   const set = (next: number) => {
     onChange(Math.min(max, Math.max(min, next)));
@@ -59,7 +62,7 @@ export function Stepper({
         >
           <Minus color={colors.text} size={24} />
         </RoundButton>
-        <Text variant="display" align="center" style={styles.value}>
+        <Text variant={valueVariant} align="center" style={styles.value}>
           {format(value)}
         </Text>
         <RoundButton

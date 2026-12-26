@@ -62,6 +62,7 @@ jest.mock('./recipes/log', () => ({
   ...jest.requireActual<object>('./recipes/log'),
   readRecentRecipes: jest.fn(() => []),
 }));
+jest.mock('./weight/weigh-ins', () => ({ readWeighIns: jest.fn(() => []) }));
 jest.mock('./journal/today', () => ({
   readToday: jest.fn(() => ({ target: null, eaten: {}, meals: [] })),
 }));
