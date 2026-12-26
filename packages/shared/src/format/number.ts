@@ -49,3 +49,12 @@ export function parseDecimal(text: string): number | null {
   if (!/^\d+(\.\d*)?$|^\.\d+$/.test(normalized)) return null;
   return Number(normalized);
 }
+
+/** Change with its sign: "+0,28", "−0,3", "+150", "0". */
+export function formatSigned(value: number, maxDecimals = 0): string {
+  const factor = 10 ** maxDecimals;
+  const rounded = Math.round(Math.abs(value) * factor) / factor;
+  if (rounded === 0) return '0';
+  const digits = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: maxDecimals });
+  return `${value > 0 ? '+' : '\u2212'}${digits.format(rounded)}`;
+}

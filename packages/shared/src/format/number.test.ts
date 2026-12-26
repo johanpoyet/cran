@@ -7,6 +7,7 @@ import {
   formatKcal,
   formatKg,
   formatLiters,
+  formatSigned,
   parseDecimal,
 } from './number';
 
@@ -86,5 +87,21 @@ describe('formatLiters', () => {
 
   it('can leave out the unit', () => {
     expect(formatLiters(1500, { unit: false })).toBe('1,5');
+  });
+});
+
+describe('formatSigned', () => {
+  it.each([
+    [0.283, 2, '+0,28'],
+    [-0.31, 1, '\u22120,3'],
+    [1, 1, '+1'],
+    [-0.004, 2, '0'],
+    [150, 0, '+150'],
+  ])('%f with %i decimals → %s', (value, decimals, expected) => {
+    expect(formatSigned(value, decimals)).toBe(expected);
+  });
+
+  it('rounds to a whole number by default', () => {
+    expect(formatSigned(-49.6)).toBe('\u221250');
   });
 });

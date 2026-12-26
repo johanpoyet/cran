@@ -9,6 +9,7 @@ import type { LocalDatabase } from './db/types';
 import { healthAvailable, readHealthWeights } from './health/client';
 import { setSession, signedIn } from './test/fake-auth-client';
 import { createLocalDatabase } from './test/local-database';
+import { insertProfile, insertWeekTarget } from './test/targets';
 import { addWeighIn, readWeighIns } from './weight/weigh-ins';
 
 jest.mock('./auth/client', () => jest.requireActual<object>('./test/fake-auth-client'));
@@ -213,5 +214,134 @@ describe('Apple Santé (S7-2)', () => {
   it('is not offered without Apple Health', async () => {
     await open();
     expect(importButton()).toBeNull();
+  });
+});
+
+describe('Tendance et objectif adaptatif (S7-4)', () => {
+  /** Weighed every morning of the last `days` days, up to today. */
+  function weighDaily(days: number, perDayKg: number) {
+    for (let back = 0; back < days; back++) {
+      addWeighIn(db, userId, {
+        weightKg: 68.6 - back * perDayKg,
+        measuredAt: new Date(2026, 11, 26 - back, 7, 30),
+      });
+    }
+  }
+
+  it('shows the trend, the rate against the goal and the curve', async () => {
+    insertProfile(db, userId);
+    insertWeekTarget(db, userId, '2026-12-14', 2900);
+    weighDaily(30, 0.04);
+    await open();
+
+    expect(screen.getByText('Tendance (moyenne 7 j)')).toBeOnTheScreen();
+    // The trend, and the two weigh-ins next to it in the list.
+    expect(screen.getAllByText('68,5 kg')).toHaveLength(3);
+    expect(screen.getByText('+0,28 kg / semaine · objectif +0,23')).toBeOnTheScreen();
+    expect(screen.getByText('Dans le rythme')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('image', { name: /^Courbe sur 3 mois, tendance de 67,4\skg à 68,5\skg/ }),
+    ).toBeOnTheScreen();
+    // Weighed for 30 days only: the curve starts there.
+    expect(screen.getByText('27 nov.')).toBeOnTheScreen();
+    expect(screen.getByText('26 déc.')).toBeOnTheScreen();
+  });
+
+  it.each([
+    ['Trop vite', 0.08],
+    ['Trop lent', 0],
+  ])('says "%s"', async (label, perDayKg) => {
+    insertProfile(db, userId);
+    insertWeekTarget(db, userId, '2026-12-14', 2900);
+    weighDaily(30, perDayKg);
+    await open();
+    expect(screen.getByText(label)).toBeOnTheScreen();
+  });
+
+  it('shows the last weigh-in while there are too few for a trend', async () => {
+    addWeighIn(db, userId, { weightKg: 68.2, measuredAt: new Date(2026, 11, 25, 8) });
+    await open();
+
+    expect(screen.getByText('Dernière pesée · Hier')).toBeOnTheScreen();
+    expect(screen.getByText(/ton rythme s’affichera au bout de 4 semaines/)).toBeOnTheScreen();
+    // One day is not a curve.
+    expect(screen.getByText(/Ta courbe apparaîtra dès 2 jours/)).toBeOnTheScreen();
+    expect(screen.queryByRole('image')).toBeNull();
+    expect(screen.queryByText('Objectif adaptatif')).toBeNull();
+  });
+
+  it('draws the weigh-ins from two days on, before there is a trend', async () => {
+    weighDaily(2, 0.04);
+    await open();
+    expect(screen.getByRole('image', { name: 'Courbe des pesées sur 3 mois' })).toBeOnTheScreen();
+    expect(screen.queryByText(/Ta courbe apparaîtra/)).toBeNull();
+  });
+
+  it('works with one weigh-in a week, over the chosen period', async () => {
+    insertProfile(db, userId);
+    insertWeekTarget(db, userId, '2026-12-14', 2900);
+    for (let week = 0; week < 60; week++) {
+      addWeighIn(db, userId, {
+        weightKg: 68.6 - week * 0.28,
+        measuredAt: new Date(2026, 11, 26 - 7 * week, 7, 30),
+      });
+    }
+    await open();
+
+    expect(screen.getByText('Tendance (6 semaines)')).toBeOnTheScreen();
+    expect(screen.getByText('+0,28 kg / semaine · objectif +0,23')).toBeOnTheScreen();
+    expect(screen.getByRole('tab', { name: '3 mois' })).toBeSelected();
+    expect(screen.getByText('27 sept.')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('tab', { name: '1 an' }));
+    expect(screen.getByRole('image', { name: /^Courbe sur 1 an/ })).toBeOnTheScreen();
+    expect(screen.getByText('déc. 2025')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('tab', { name: '1 mois' }));
+    expect(screen.getByText('27 nov.')).toBeOnTheScreen();
+  });
+
+  it('has no curve when nothing was weighed in the period', async () => {
+    addWeighIn(db, userId, { weightKg: 68.2, measuredAt: new Date(2026, 7, 3, 8) });
+    await open();
+    expect(screen.getByText('Dernière pesée · Lundi 3 août')).toBeOnTheScreen();
+    expect(screen.queryByRole('image')).toBeNull();
+  });
+
+  it('shows the maintenance, the target and the gain of the month', async () => {
+    insertProfile(db, userId);
+    insertWeekTarget(db, userId, '2026-12-14', 2900);
+    weighDaily(40, 0.04);
+    await open();
+
+    expect(
+      screen.getByLabelText(/^Maintien estimé : 2\s650\skcal, selon ton profil$/),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText(/^Cible conseillée : .*, inchangée cette semaine$/),
+    ).toBeOnTheScreen();
+    // 25 days at 40 g a day since the 1st.
+    expect(screen.getByText('+1 kg sur +1 kg')).toBeOnTheScreen();
+    expect(screen.getByRole('progressbar', { name: /^Décembre/ })).toHaveAccessibilityValue({
+      now: 100,
+    });
+  });
+
+  it('shows the change of an adapted target, before any weigh-in too', async () => {
+    insertProfile(db, userId);
+    insertWeekTarget(db, userId, '2026-12-14', 2900);
+    insertWeekTarget(db, userId, '2026-12-21', 2950, 'adaptive');
+    await open();
+
+    expect(screen.getByText('selon tes dernières semaines')).toBeOnTheScreen();
+    expect(screen.getByText('+50 kcal cette semaine')).toBeOnTheScreen();
+    expect(screen.getByText('à partir de 2 pesées ce mois-ci')).toBeOnTheScreen();
+  });
+
+  it('presents the first target', async () => {
+    insertProfile(db, userId);
+    insertWeekTarget(db, userId, '2026-12-21', 2900);
+    await open();
+    expect(screen.getByText('ta première cible')).toBeOnTheScreen();
   });
 });

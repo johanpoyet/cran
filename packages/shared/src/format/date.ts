@@ -24,3 +24,25 @@ export function parseTime(text: string): { hours: number; minutes: number } | nu
   const minutes = Number(match[2] ?? 0);
   return hours < 24 && minutes < 60 ? { hours, minutes } : null;
 }
+
+const shortDayFormat = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+
+/** "14 oct." */
+export function formatShortDay(date: Date): string {
+  return shortDayFormat.format(date);
+}
+
+const monthFormat = new Intl.DateTimeFormat('fr-FR', { month: 'long' });
+
+/** "Octobre" */
+export function formatMonth(date: Date): string {
+  const label = monthFormat.format(date);
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+const monthYearFormat = new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' });
+
+/** "déc. 2025" */
+export function formatMonthYear(date: Date): string {
+  return monthYearFormat.format(date);
+}
