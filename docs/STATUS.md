@@ -1,15 +1,29 @@
 # Avancement
 
-## Sprint en cours : S6 — Recettes et modèles
+## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État     | PR                    |
-| ----------------------------------- | -------- | --------------------- |
-| S6-1 Recettes                       | terminée | #42                   |
-| S6-2 Ajouter une recette au journal | terminée | #43                   |
-| S6-3 Modèles de repas               | terminée | #44                   |
-| S6-4 Favoris                        | en cours | `feat/S6-4-favorites` |
+| Story                               | État    | PR  |
+| ----------------------------------- | ------- | --- |
+| S7-1 Pesées                         | à faire |     |
+| S7-2 Apple Santé / Health Connect   | à faire |     |
+| S7-3 Calculs                        | à faire |     |
+| S7-4 Écran Poids                    | à faire |     |
+| S7-5 Recalcul du lundi              | à faire |     |
+| S7-6 Journal                        | à faire |     |
+| S7-7 Mensurations et photos locales | à faire |     |
 
 ## Sprints terminés
+
+### S6 — Recettes et modèles (clos le 2026-12-26)
+
+| Story                               | État | PR  |
+| ----------------------------------- | ---- | --- |
+| S6-1 Recettes                       | fait | #42 |
+| S6-2 Ajouter une recette au journal | fait | #43 |
+| S6-3 Modèles de repas               | fait | #44 |
+| S6-4 Favoris                        | fait | #45 |
+
+Démo : chaque story validée par Johan sur son iPhone (mises à jour `eas update`, API staging). Le « Poulet riz curry » de la spec donne 614 kcal par part ; une recette s'ajoute au journal en parts ou en portion pesée ; un repas enregistré comme modèle se rajoute en 2 touches ; les recettes favorites sont dans la feuille d'ajout. Critère du sprint (créer le meal prep de la semaine, ajouter une part pesée) atteint.
 
 ### S5 — Scan code-barres (clos le 2026-11-04)
 
@@ -310,8 +324,15 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - dans l'onglet « Favoris » de la feuille d'ajout, les recettes passent avant les aliments, comme dans « Récents », la dernière mise en favori en premier ;
   - supprimer une recette retire aussi son étoile (suppression logique) ;
   - ni migration ni changement d'API : `favorites.recipe_id` existe et se synchronise depuis S4.
+- **2026-12-26 · S6-4 vérifiée sur iPhone** : checklist de 6 points validée par Johan, PR #45 mergée.
 
 ## Rétros
+
+### S6 — Recettes et modèles
+
+- **Bien** : tout le sprint est passé par `eas update`, sans consommer de build iOS ; les tables et la synchro préparées en S4 ont évité toute migration pour les favoris ; les choix d'interface des recettes et des modèles ont été posés à Johan avant de coder.
+- **À améliorer** : S6-3 est restée en revue du 5 novembre au 26 décembre, faute de validation sur l'iPhone ; `eas update` exige désormais `--environment` en mode non interactif, découvert au moment de publier ; toujours pas de captures Maestro.
+- **À essayer** : publier avec `--environment preview`, en gardant les variables `EXPO_PUBLIC_*` du profil sur la ligne de commande ; profiter du build natif de S7-2 (Apple Santé) pour faire aussi le build simulateur de Maestro.
 
 ### S5 — Scan code-barres
 
