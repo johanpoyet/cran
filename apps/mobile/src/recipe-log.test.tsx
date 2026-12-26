@@ -8,6 +8,7 @@ import RecipeLogSheet from './app/recipes/log';
 import type { LocalDatabase } from './db/types';
 import { readMealEntries } from './journal/entries';
 import { useAddSelection } from './journal/selection-store';
+import { isFavoriteRecipe } from './recipes/favorite';
 import { readRecipe, type RecipeDetail, saveRecipe } from './recipes/recipes';
 import { setSession, signedIn } from './test/fake-auth-client';
 import { createLocalDatabase } from './test/local-database';
@@ -203,6 +204,23 @@ describe('logging a recipe (S6-2)', () => {
     expect(useAddSelection.getState().recipes.get(cooked.id)?.amount).toEqual({ grams: 400 });
     expect(lunch()).toEqual([]);
     expect(screen).toHavePathname('/');
+  });
+
+  it('stars the recipe from its screen, and unstars it from the sheet (S6-4)', async () => {
+    await openRecipe(cooked);
+    const star = () => screen.getByRole('switch', { name: 'Favori' });
+
+    expect(star()).not.toBeChecked();
+    await fireEvent.press(star());
+    expect(star()).toBeChecked();
+    expect(isFavoriteRecipe(db, userId, cooked.id)).toBe(true);
+
+    await fireEvent.press(button('Ajouter 1 part · 614 kcal'));
+    expect(screen).toHavePathname('/recipes/log');
+    expect(star()).toBeChecked();
+    await fireEvent.press(star());
+    expect(star()).not.toBeChecked();
+    expect(isFavoriteRecipe(db, userId, cooked.id)).toBe(false);
   });
 
   it('says when the recipe no longer exists', async () => {

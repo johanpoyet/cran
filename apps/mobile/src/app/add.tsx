@@ -44,6 +44,7 @@ import {
 } from '../journal';
 import { Sentry } from '../lib/sentry';
 import {
+  readFavoriteRecipes,
   readRecentRecipes,
   readRecipes,
   type RecipeDetail,
@@ -81,7 +82,7 @@ function isMealType(value: string | undefined): value is MealType {
 }
 
 // "Ajouter un aliment": meal, search (phone then server), recent and favourite foods, the user's
-// recipes (in the search and the recent ones, S6-2), meal templates (S6-3), multiple selection and
+// recipes (in the search, the recent and the favourite ones, S6-2 and S6-4), meal templates (S6-3), multiple selection and
 // total. A recent food is added in three touches: +, its + and "Ajouter"; a template in two: + and
 // its card. A long press on a card renames or deletes it.
 export default function AddSheet() {
@@ -123,6 +124,10 @@ export default function AddSheet() {
     useCallback(() => readRecentRecipes(localDb, userId, RECENT_LIMIT), [userId]),
   );
 
+  const favoriteRecipes = useLocalQuery(
+    useCallback(() => readFavoriteRecipes(localDb, userId), [userId]),
+  );
+
   // The selection lives as long as the sheet.
   useEffect(() => clear, [clear]);
 
@@ -132,12 +137,12 @@ export default function AddSheet() {
     : tab === 'recent'
       ? recents
       : favorites;
-  // Recent recipes come first: a meal prep is logged day after day. Favourite recipes: S6-4.
+  // Recent recipes come first: a meal prep is logged day after day.
   const listedRecipes = searching
     ? searchRecipes(recipes, query)
     : tab === 'recent'
       ? recentRecipes
-      : [];
+      : favoriteRecipes;
 
   // The quantity sheet reads the foods shown here (server results included).
   useEffect(() => {

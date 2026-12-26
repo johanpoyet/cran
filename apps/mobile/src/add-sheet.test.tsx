@@ -9,6 +9,7 @@ import { addEntries } from './journal/add-entries';
 import { type Entry, readMealEntries } from './journal/entries';
 import { copyEntries } from './journal/quick-entry';
 import { useAddSelection } from './journal/selection-store';
+import { readFavoriteRecipes } from './recipes/favorite';
 import { readRecentRecipes } from './recipes/log';
 import { readRecipes, type RecipeDetail } from './recipes/recipes';
 import {
@@ -50,6 +51,10 @@ jest.mock('./templates/templates', () => ({
   renameTemplate: jest.fn(),
   deleteTemplate: jest.fn(),
 }));
+jest.mock('./recipes/favorite', () => ({
+  ...jest.requireActual<object>('./recipes/favorite'),
+  readFavoriteRecipes: jest.fn(() => []),
+}));
 jest.mock('./recipes/log', () => ({
   ...jest.requireActual<object>('./recipes/log'),
   readRecentRecipes: jest.fn(() => []),
@@ -81,6 +86,7 @@ beforeEach(() => {
   jest.mocked(readFavoriteFoods).mockReturnValue([{ food: complet, lastGrams: null }]);
   jest.mocked(readLastGrams).mockReturnValue(new Map([[basmati.id, 250]]));
   jest.mocked(readRecentRecipes).mockReturnValue([]);
+  jest.mocked(readFavoriteRecipes).mockReturnValue([]);
   jest.mocked(readRecipes).mockReturnValue([]);
   jest.mocked(readTemplates).mockReturnValue([]);
 });
@@ -373,6 +379,19 @@ describe('Ajouter un aliment', () => {
     expect(screen.getByText('100 g')).toBeOnTheScreen();
   });
 
+  it('lists the favourite recipes with the foods, in their tab only (S6-4)', async () => {
+    jest.mocked(readFavoriteRecipes).mockReturnValue([rizAuLait]);
+    await openSheet();
+    expect(screen.queryByText('Riz au lait maison')).not.toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Favoris' }));
+    expect(screen.getByText('Riz complet cuit')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Ajouter Riz au lait maison' }));
+
+    expect(screen.getByText('1 part')).toBeOnTheScreen();
+    expect(screen.getByText('+ 173 kcal')).toBeOnTheScreen();
+  });
+
   it('explains the empty tabs', async () => {
     jest.mocked(readRecentFoods).mockReturnValue([]);
     jest.mocked(readFavoriteFoods).mockReturnValue([]);
@@ -380,7 +399,7 @@ describe('Ajouter un aliment', () => {
 
     expect(screen.getByText(/Les aliments que tu ajoutes apparaîtront ici/)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('tab', { name: 'Favoris' }));
-    expect(screen.getByText(/Touche l’étoile d’un aliment/)).toBeOnTheScreen();
+    expect(screen.getByText(/Touche l’étoile d’un aliment ou d’une recette/)).toBeOnTheScreen();
   });
 
   it('searches the server and keeps the last quantity of a known food', async () => {

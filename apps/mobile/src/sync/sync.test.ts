@@ -8,10 +8,13 @@ import { addEntries } from '../journal/add-entries';
 import { deleteEntry, readMealEntries, updateEntry } from '../journal/entries';
 import { addWater } from '../journal/water';
 import { setWaterGoal } from '../profile/settings';
+import { readFavoriteRecipes, setFavoriteRecipe } from '../recipes/favorite';
+import { saveRecipe } from '../recipes/recipes';
 import { createFakeSyncServer } from '../test/fake-sync-server';
 import { basmati } from '../test/foods';
 import { createLocalDatabase } from '../test/local-database';
 import { insertProfile, me } from '../test/me';
+import { curry, foods as recipeFoods } from '../test/recipes';
 import { applyPull, readCursor } from './apply-pull';
 import { syncNow } from './engine';
 import { cacheMissingFoods, missingFoodIds } from './food-cache';
@@ -269,6 +272,25 @@ describe('syncNow between two phones', () => {
 
     // Nothing new: nothing exchanged.
     expect(await syncNow(other)).toEqual({ pushed: 0, pulled: 0, cached: 0 });
+  });
+
+  it('brings a starred recipe to the other phone, then its removal (S6-4)', async () => {
+    const server = createFakeSyncServer(recipeFoods);
+    jest.spyOn(globalThis, 'fetch').mockImplementation(server.fetch);
+    const other = await createLocalDatabase();
+    const id = saveRecipe(db, alice, curry, recipeFoods);
+    setFavoriteRecipe(db, alice, id, true);
+
+    await syncNow(db);
+    await syncNow(other);
+    expect(readFavoriteRecipes(other, alice).map(({ name }) => name)).toEqual(['Poulet riz curry']);
+
+    jest.useFakeTimers({ now: Date.now() + 1000 });
+    setFavoriteRecipe(other, alice, id, false);
+    jest.useRealTimers();
+    await syncNow(other);
+    await syncNow(db);
+    expect(readFavoriteRecipes(db, alice)).toEqual([]);
   });
 
   it('keeps the latest change made on two phones', async () => {

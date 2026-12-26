@@ -7,6 +7,7 @@ export {
   useRecipeDraft,
   validateDraft,
 } from './draft';
+export { isFavoriteRecipe, readFavoriteRecipes, setFavoriteRecipe } from './favorite';
 export { ingredientDetails, servingsLabel } from './labels';
 export { readRecentRecipes, searchRecipes } from './log';
 export {
