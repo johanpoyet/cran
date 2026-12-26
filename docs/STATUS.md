@@ -2,15 +2,15 @@
 
 ## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État     | PR                       |
-| ----------------------------------- | -------- | ------------------------ |
-| S7-1 Pesées                         | terminée | #47                      |
-| S7-2 Apple Santé / Health Connect   | en cours | `feat/S7-2-apple-health` |
-| S7-3 Calculs                        | à faire  |                          |
-| S7-4 Écran Poids                    | à faire  |                          |
-| S7-5 Recalcul du lundi              | à faire  |                          |
-| S7-6 Journal                        | à faire  |                          |
-| S7-7 Mensurations et photos locales | à faire  |                          |
+| Story                               | État     | PR                        |
+| ----------------------------------- | -------- | ------------------------- |
+| S7-1 Pesées                         | terminée | #47                       |
+| S7-2 Apple Santé / Health Connect   | terminée | #48                       |
+| S7-3 Calculs                        | en revue | `feat/S7-3-adaptive-calc` |
+| S7-4 Écran Poids                    | à faire  |                           |
+| S7-5 Recalcul du lundi              | à faire  |                           |
+| S7-6 Journal                        | à faire  |                           |
+| S7-7 Mensurations et photos locales | à faire  |                           |
 
 ## Sprints terminés
 
@@ -343,6 +343,14 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - une pesée supprimée dans Santé reste dans Cran, où elle se supprime à la main ; une pesée saisie dans Cran et aussi présente dans Santé apparaît deux fois ;
   - l'activation est propre au téléphone et s'efface à la déconnexion.
 - **2026-12-26 · App en version 0.2.0** : `runtimeVersion` suit la version, donc les mises à jour `eas update` qui utilisent HealthKit n'atteignent pas les builds 0.1.0, qui ne l'ont pas. À refaire à chaque ajout natif.
+- **2026-12-26 · S7-2 vérifiée sur iPhone** : checklist de 6 points validée par Johan (build `preview` 0.2.0, lancé par Johan en interactif pour la capacité HealthKit), PR #48 mergée. Apple demandait d'abord d'accepter son contrat de développeur mis à jour.
+- **2026-12-26 · Calculs adaptatifs : cas que la spec laisse ouverts** (`trend.ts`, `adaptive-target.ts`) :
+  - pesée retenue : la première de la journée, même prise le soir ;
+  - rythme réel : seuls comptent les jours où la tendance est une vraie moyenne (3 pesées sur 7 jours) ; il en faut 7 sur les 14, sinon le rythme est inconnu ;
+  - maintien : l'apport moyen ne compte que les jours complets (3 repas différents saisis) ; l'écart de tendance est divisé par le nombre de jours entre les deux tendances comparées, 14 au moins ; une pesée d'avant une longue pause est ignorée ;
+  - la moindre donnée manquante, rythme compris, garde la cible précédente avec `insufficient_data` ;
+  - maintien arrondi à 10 kcal, comme à l'onboarding ;
+  - « jour marqué complet » : prévu dans le calcul, mais la spec ne lui donne ni colonne ni écran. À trancher avec Johan avant S7-5 ou S7-6.
 
 ## Rétros
 

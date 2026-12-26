@@ -1,3 +1,4 @@
+export * from './adaptive-target';
 export * from './constants';
 export * from './day-target';
 export * from './energy';
@@ -9,5 +10,6 @@ export * from './nutrition';
 export * from './recipe';
 export * from './rounding';
 export * from './training-days';
+export * from './trend';
 export type * from './types';
 export * from './week';
