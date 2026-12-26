@@ -69,6 +69,7 @@ jest.mock('./body/photos', () => ({
   ...jest.requireActual<object>('./body/photos'),
   countPhotos: jest.fn(() => 0),
 }));
+jest.mock('./goals/goals', () => ({ readGoals: jest.fn(() => null) }));
 jest.mock('./profile/settings', () => ({ readReminders: jest.fn(() => null) }));
 jest.mock('./reminders/use-reminders', () => ({ useReminders: jest.fn() }));
 jest.mock('./widget/use-widget', () => ({ useWidget: jest.fn() }));

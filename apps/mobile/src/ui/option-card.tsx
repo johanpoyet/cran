@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, control, radius, space } from '../theme/tokens';
+import { Tag } from './tag';
 import { Text } from './text';
 
 export interface OptionCardProps {
@@ -25,13 +26,7 @@ export function OptionCard({ title, subtitle, selected, onPress, badge }: Option
       <View style={styles.texts}>
         <View style={styles.titleRow}>
           <Text variant="heading">{title}</Text>
-          {badge ? (
-            <View style={styles.badge}>
-              <Text variant="caption" weight={700} color="accent">
-                {badge.toLocaleUpperCase('fr-FR')}
-              </Text>
-            </View>
-          ) : null}
+          {badge ? <Tag label={badge} /> : null}
         </View>
         <Text variant="label" weight={500} color="textMuted">
           {subtitle}
@@ -58,12 +53,6 @@ const styles = StyleSheet.create({
   selected: { borderColor: colors.accent },
   texts: { flex: 1, gap: space[4] },
   titleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space[8] },
-  badge: {
-    paddingHorizontal: space[8],
-    paddingVertical: 2,
-    borderRadius: space[8],
-    backgroundColor: colors.accentSoft,
-  },
   radio: {
     width: control.radio,
     height: control.radio,

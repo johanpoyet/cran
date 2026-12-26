@@ -211,18 +211,43 @@ describe('adaptiveTarget', () => {
     });
   });
 
-  it('keeps the previous target without enough meals logged', () => {
+  it('keeps the maintenance and the calories without enough meals logged', () => {
+    // The macros follow the weight: 68.92 kg.
     expect(adaptiveTarget({ ...input, days: eaten(5, 2900) })).toEqual({
-      ...previous,
+      maintenanceKcal: 2650,
+      targetKcal: 2900,
+      proteinG: 152,
+      fatG: 86,
+      carbsG: 379,
       status: 'insufficient_data',
     });
   });
 
-  it('keeps it when the recent rate is unknown', () => {
+  it('keeps them when the recent rate is unknown', () => {
     // Weighed over 8 days, then once at the end: less than 4 weeks.
     const weighIns = [...weighed('2026-12-01', 8, 68, 0), ...weighed(lastDay, 1, 68, 0)];
     expect(estimateMaintenance(input.days, weighIns, lastDay)).not.toBeNull();
-    expect(adaptiveTarget({ ...input, weighIns })).toEqual({
+    expect(adaptiveTarget({ ...input, weighIns })).toMatchObject({
+      maintenanceKcal: 2650,
+      targetKcal: 2900,
+      status: 'insufficient_data',
+    });
+  });
+
+  it('applies new settings without enough data', () => {
+    const changed = { ...input, days: [], goalRateKgMonth: 1.5, proteinGPerKg: 2 } as const;
+    expect(adaptiveTarget({ ...changed, weighIns: weighed(lastDay, 1, 68.4, 0) })).toEqual({
+      maintenanceKcal: 2650,
+      targetKcal: 3030,
+      proteinG: 137,
+      fatG: 86,
+      carbsG: 427,
+      status: 'insufficient_data',
+    });
+  });
+
+  it('keeps the grams of protein and fat without any weight', () => {
+    expect(adaptiveTarget({ ...input, days: [], weighIns: [] })).toEqual({
       ...previous,
       status: 'insufficient_data',
     });

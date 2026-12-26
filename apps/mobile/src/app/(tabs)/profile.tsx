@@ -6,19 +6,27 @@ import { Alert } from 'react-native';
 import { signOut, useSessionUserId } from '../../auth';
 import { countPhotos } from '../../body';
 import { localDb } from '../../db';
+import { MacrosCard, RateCard, TrainingCard, useGoals } from '../../goals';
 import { RemindersCard } from '../../reminders';
 import { pendingCount, requestSync } from '../../sync';
-import { Card, EmptyState, ListRow, PrimaryButton, Screen } from '../../ui';
+import { Card, ListRow, PrimaryButton, Screen } from '../../ui';
 
+// "Objectifs" (mockup 30): rate, macros, training days (S8-3), reminders (S8-1) and recipes.
 export default function ProfileScreen() {
   const { t } = useTranslation();
   const userId = useSessionUserId() ?? '';
+  const goals = useGoals(userId);
   const [signingOut, setSigningOut] = useState(false);
   return (
     <Screen title={t('profile.title')}>
-      <EmptyState message={t('profile.empty')} />
+      {goals ? (
+        <>
+          <RateCard userId={userId} goals={goals} />
+          <MacrosCard goals={goals} />
+          <TrainingCard userId={userId} goals={goals} />
+        </>
+      ) : null}
       <RemindersCard userId={userId} />
-      {/* Stays here when the "Objectifs" screen is built (S8): links to the recipes and export. */}
       <Card>
         <ListRow
           title={t('profile.recipes')}

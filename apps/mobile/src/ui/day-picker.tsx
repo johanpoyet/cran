@@ -11,11 +11,13 @@ export interface DayPickerProps {
   letters: readonly string[];
   /** Full names for screen readers, Monday first. */
   names: readonly string[];
+  /** Colour of the days chosen. */
+  tone?: 'accent' | 'dark';
 }
 
 // Seven day toggles (training days). Each button fills its seventh of the row, so the touch
 // target stays at least 44 pt wide even though the drawn pill is narrower.
-export function DayPicker({ mask, onChange, letters, names }: DayPickerProps) {
+export function DayPicker({ mask, onChange, letters, names, tone = 'accent' }: DayPickerProps) {
   return (
     <View style={styles.row}>
       {letters.map((letter, day) => {
@@ -31,7 +33,7 @@ export function DayPicker({ mask, onChange, letters, names }: DayPickerProps) {
             }}
             style={styles.slot}
           >
-            <View style={[styles.day, selected && styles.selected]}>
+            <View style={[styles.day, selected && styles[tone]]}>
               <Text variant="label" weight={700} color={selected ? 'onAccent' : 'textMuted'}>
                 {letter}
               </Text>
@@ -55,5 +57,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: colors.accent, borderColor: colors.accent },
+  accent: { backgroundColor: colors.accent, borderColor: colors.accent },
+  dark: { backgroundColor: colors.text, borderColor: colors.text },
 });

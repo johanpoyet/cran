@@ -4,6 +4,7 @@ import {
   formatCm,
   formatDecimal,
   formatGrams,
+  formatGramsPerKg,
   formatInteger,
   formatKcal,
   formatKg,
@@ -111,5 +112,12 @@ describe('formatSigned', () => {
 
   it('rounds to a whole number by default', () => {
     expect(formatSigned(-49.6)).toBe('\u221250');
+  });
+});
+
+describe('formatGramsPerKg', () => {
+  it('keeps two decimals at most', () => {
+    expect(plain(formatGramsPerKg(2.2))).toBe('2,2 g / kg');
+    expect(plain(formatGramsPerKg(1.25))).toBe('1,25 g / kg');
   });
 });

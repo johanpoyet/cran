@@ -244,7 +244,7 @@ Exemples : 0,5 kg/mois → +130 kcal ; 1 kg/mois → +250 kcal ; 1,5 kg/mois →
 
 **Maintien adaptatif** (recalculé chaque lundi, écrit dans `weekly_targets`) :
 
-1. Fenêtre de 21 jours. Conditions : au moins 14 jours avec une saisie complète (jour marqué complet, ou au moins 3 repas saisis) et au moins 8 pesées. Sinon : `status = insufficient_data`, on garde la cible précédente.
+1. Fenêtre de 21 jours. Conditions : au moins 14 jours avec une saisie complète (jour marqué complet, ou au moins 3 repas saisis) et au moins 8 pesées. Sinon : `status = insufficient_data`, on garde le maintien précédent ; le rythme, les macros par kg et le dernier poids s'appliquent quand même ([ADR 0010](adr/0010-reglages-appliques-le-lundi.md)).
 2. Estimation brute :
 
 ```latex

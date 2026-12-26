@@ -1,9 +1,16 @@
 import { assertPositive } from './assert';
 import { DAYS_PER_MONTH, KCAL_PER_KG } from './constants';
 import { dailySurplusKcal } from './energy';
-import { macrosForTarget } from './macros';
+import { fitMacros } from './macros';
 import { roundToTen } from './rounding';
-import { dailyWeighIns, trendOn, weeklyRateKg, type WeighInPoint, weightLine } from './trend';
+import {
+  currentTrend,
+  dailyWeighIns,
+  trendOn,
+  weeklyRateKg,
+  type WeighInPoint,
+  weightLine,
+} from './trend';
 import type { GoalRateKgPerMonth, Macros } from './types';
 import { addDays, daysBetween } from './week';
 
@@ -143,41 +150,61 @@ export interface WeekTarget extends Macros {
   targetKcal: number;
 }
 
-export interface AdaptiveTargetInput {
-  previous: WeekTarget;
-  days: readonly IntakeDay[];
-  weighIns: readonly WeighInPoint[];
-  /** Last full day: the Sunday before the Monday of the new week. */
-  lastDay: string;
+/** Settings of the "Objectifs" screen that make the target of a week. */
+export interface TargetSettings {
   goalRateKgMonth: GoalRateKgPerMonth;
   proteinGPerKg: number;
   fatGPerKg: number;
 }
 
+/**
+ * Target for a maintenance, a weight and the settings. Without any weight, the protein and fat of
+ * the previous target stay.
+ */
+export function targetFromSettings(
+  previous: Omit<WeekTarget, 'targetKcal' | 'carbsG'>,
+  weightKg: number | null,
+  { goalRateKgMonth, proteinGPerKg, fatGPerKg }: TargetSettings,
+): WeekTarget {
+  const { maintenanceKcal, proteinG, fatG } = previous;
+  const targetKcal = roundToTen(maintenanceKcal + dailySurplusKcal(goalRateKgMonth));
+  const wanted =
+    weightKg === null
+      ? { proteinG, fatG }
+      : { proteinG: Math.round(proteinGPerKg * weightKg), fatG: Math.round(fatGPerKg * weightKg) };
+  return { maintenanceKcal, targetKcal, ...fitMacros(targetKcal, wanted) };
+}
+
+export interface AdaptiveTargetInput extends TargetSettings {
+  previous: WeekTarget;
+  days: readonly IntakeDay[];
+  weighIns: readonly WeighInPoint[];
+  /** Last full day: the Sunday before the Monday of the new week. */
+  lastDay: string;
+}
+
 export type AdaptiveTarget = WeekTarget & { status: RateStatus | 'insufficient_data' };
 
-/** Target of a new week (docs/SPEC.md section 6): unchanged as long as data is missing. */
+/**
+ * Target of a new week (docs/SPEC.md section 6). As long as data is missing, the maintenance stays;
+ * the rate, the g/kg and the latest weight still apply (docs/adr/0010).
+ */
 export function adaptiveTarget({
   previous,
   days,
   weighIns,
   lastDay,
-  goalRateKgMonth,
-  proteinGPerKg,
-  fatGPerKg,
+  ...settings
 }: AdaptiveTargetInput): AdaptiveTarget {
   const estimate = estimateMaintenance(days, weighIns, lastDay);
   const rate = weeklyRateKg(weighIns, lastDay);
   if (!estimate || rate === null) {
-    const { maintenanceKcal, targetKcal, proteinG, carbsG, fatG } = previous;
-    return { maintenanceKcal, targetKcal, proteinG, carbsG, fatG, status: 'insufficient_data' };
+    const weightKg = currentTrend(weighIns, lastDay)?.weightKg ?? null;
+    return { ...targetFromSettings(previous, weightKg, settings), status: 'insufficient_data' };
   }
   const maintenanceKcal = smoothMaintenance(previous.maintenanceKcal, estimate.maintenanceKcal);
-  const targetKcal = roundToTen(maintenanceKcal + dailySurplusKcal(goalRateKgMonth));
   return {
-    maintenanceKcal,
-    targetKcal,
-    ...macrosForTarget({ targetKcal, weightKg: estimate.trendKg, proteinGPerKg, fatGPerKg }),
-    status: rateStatus(rate, goalRateKgMonth),
+    ...targetFromSettings({ ...previous, maintenanceKcal }, estimate.trendKg, settings),
+    status: rateStatus(rate, settings.goalRateKgMonth),
   };
 }

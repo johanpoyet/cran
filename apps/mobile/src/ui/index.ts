@@ -4,6 +4,7 @@ export { Card } from './card';
 export { Checkbox, type CheckboxProps } from './checkbox';
 export { Chip, type ChipProps } from './chip';
 export { ChoiceButton, type ChoiceButtonProps } from './choice-button';
+export { ChoiceTile, type ChoiceTileProps } from './choice-tile';
 export { type DayBar, DayBars } from './day-bars';
 export { DayPicker, type DayPickerProps } from './day-picker';
 export { DayRow, type DayRowProps } from './day-row';
@@ -40,6 +41,7 @@ export { Segmented, type SegmentedProps } from './segmented';
 export { SelectionBar, type SelectionBarProps } from './selection-bar';
 export { ServingsStepper, type ServingsStepperProps } from './servings-stepper';
 export { SheetHeader, type SheetHeaderProps } from './sheet-header';
+export { StackedBar, type StackedBarProps } from './stacked-bar';
 export { StatTile, type StatTileProps } from './stat-tile';
 export { StepHeader, type StepHeaderProps } from './step-header';
 export { StepScreen, type StepScreenProps } from './step-screen';
@@ -55,6 +57,7 @@ export {
   type TabRoute,
   useTabBarClearance,
 } from './tab-bar';
+export { Tag } from './tag';
 export { TemplateCard, type TemplateCardProps } from './template-card';
 export { Text, type TextProps } from './text';
 export { TextField, type TextFieldProps } from './text-field';
