@@ -49,6 +49,7 @@ jest.mock('./foods/recents', () => ({
   readFavoriteFoods: jest.fn(() => []),
   readLastGrams: jest.fn(() => new Map()),
 }));
+jest.mock('./recipes/favorite', () => ({ readFavoriteRecipes: jest.fn(() => []) }));
 jest.mock('./recipes/recipes', () => ({
   ...jest.requireActual<object>('./recipes/recipes'),
   readRecipes: jest.fn(() => []),

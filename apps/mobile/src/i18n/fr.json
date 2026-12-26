@@ -57,7 +57,7 @@
     "recent": "Récents",
     "favorites": "Favoris",
     "recentEmpty": "Les aliments que tu ajoutes apparaîtront ici, pour les retrouver en un geste.",
-    "favoritesEmpty": "Touche l’étoile d’un aliment pour le retrouver ici.",
+    "favoritesEmpty": "Touche l’étoile d’un aliment ou d’une recette pour le retrouver ici.",
     "results": "Résultats pour « {{query}} »",
     "searching": "Recherche dans CIQUAL…",
     "offline": "Hors ligne : seuls les aliments déjà sur ton téléphone s’affichent.",
@@ -449,6 +449,7 @@
   },
   "recipes": {
     "title": "Mes recettes",
+    "favorite": "Favori",
     "back": "Retour",
     "search": "Rechercher une recette",
     "clearSearch": "Effacer la recherche",

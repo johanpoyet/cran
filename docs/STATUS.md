@@ -2,12 +2,12 @@
 
 ## Sprint en cours : S6 — Recettes et modèles
 
-| Story                               | État     | PR                         |
-| ----------------------------------- | -------- | -------------------------- |
-| S6-1 Recettes                       | terminée | #42                        |
-| S6-2 Ajouter une recette au journal | terminée | #43                        |
-| S6-3 Modèles de repas               | en revue | `feat/S6-3-meal-templates` |
-| S6-4 Favoris                        | à faire  |                            |
+| Story                               | État     | PR                    |
+| ----------------------------------- | -------- | --------------------- |
+| S6-1 Recettes                       | terminée | #42                   |
+| S6-2 Ajouter une recette au journal | terminée | #43                   |
+| S6-3 Modèles de repas               | terminée | #44                   |
+| S6-4 Favoris                        | en cours | `feat/S6-4-favorites` |
 
 ## Sprints terminés
 
@@ -304,6 +304,12 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - VoiceOver propose « Renommer » et « Supprimer » comme actions de la carte ;
   - sans menu iOS (Android), l'appui long propose seulement la suppression ;
   - le libellé de portion d'un aliment (« 1 galette ») n'est pas gardé dans le modèle, seulement ses grammes.
+- **2026-12-26 · S6-3 vérifiée sur iPhone** : validée par Johan, PR #44 mergée.
+- **2026-12-26 · Favoris de recettes** (étoile non dessinée ; les favoris d'aliments existent depuis S3) :
+  - l'étoile est sur la fiche recette, à gauche du crayon, et dans la feuille « Ajouter au journal », à gauche du bouton, comme sur la fiche quantité d'un aliment ;
+  - dans l'onglet « Favoris » de la feuille d'ajout, les recettes passent avant les aliments, comme dans « Récents », la dernière mise en favori en premier ;
+  - supprimer une recette retire aussi son étoile (suppression logique) ;
+  - ni migration ni changement d'API : `favorites.recipe_id` existe et se synchronise depuis S4.
 
 ## Rétros
 

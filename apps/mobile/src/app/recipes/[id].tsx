@@ -1,6 +1,6 @@
 import { formatDecimal, formatGrams, formatKcal, parseDecimal, RECIPE_LIMITS } from '@cran/shared';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pencil } from 'lucide-react-native';
+import { Pencil, Star } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -11,8 +11,10 @@ import { localDb, useLocalQuery } from '../../db';
 import {
   draftFromRecipe,
   ingredientDetails,
+  isFavoriteRecipe,
   readRecipe,
   type RecipeDetail,
+  setFavoriteRecipe,
   setRecipeCookedWeight,
   setRecipeServings,
   useRecipeDraft,
@@ -22,6 +24,7 @@ import {
   Card,
   EmptyState,
   HeroCard,
+  IconToggle,
   IngredientRow,
   InlineNumberField,
   PrimaryButton,
@@ -33,12 +36,16 @@ import {
 
 // "Fiche recette" (mockup 15): values per serving, servings, ingredients, cooked weight. The number
 // of servings and the cooked weight are saved from here (decision of Johan, S6-1). "Peser ma part"
-// and "Ajouter 1 part" open the sheet that logs the recipe (S6-2).
+// and "Ajouter 1 part" open the sheet that logs the recipe (S6-2). The star puts it in the
+// "Favoris" of the add sheet (S6-4).
 export default function RecipeScreen() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = useSessionUserId() ?? '';
   const recipe = useLocalQuery(useCallback(() => readRecipe(localDb, userId, id), [userId, id]));
+  const favorite = useLocalQuery(
+    useCallback(() => isFavoriteRecipe(localDb, userId, id), [userId, id]),
+  );
 
   const back = () => {
     router.back();
@@ -71,17 +78,29 @@ export default function RecipeScreen() {
           title={recipe.name}
           subtitle={subtitle}
           accessory={
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('recipes.edit')}
-              onPress={() => {
-                useRecipeDraft.getState().start(draftFromRecipe(recipe));
-                router.push({ pathname: '/recipes/edit', params: { id: recipe.id } });
-              }}
-              style={({ pressed }) => [styles.round, pressed && styles.pressed]}
-            >
-              <Pencil color={colors.text} size={control.iconSize + 2} />
-            </Pressable>
+            <View style={styles.accessories}>
+              <IconToggle
+                icon={Star}
+                label={t('recipes.favorite')}
+                value={favorite}
+                onValueChange={(on) => {
+                  setFavoriteRecipe(localDb, userId, recipe.id, on);
+                }}
+                color="protein"
+                background="proteinSoft"
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('recipes.edit')}
+                onPress={() => {
+                  useRecipeDraft.getState().start(draftFromRecipe(recipe));
+                  router.push({ pathname: '/recipes/edit', params: { id: recipe.id } });
+                }}
+                style={({ pressed }) => [styles.round, pressed && styles.pressed]}
+              >
+                <Pencil color={colors.text} size={control.iconSize + 2} />
+              </Pressable>
+            </View>
           }
         />
         <PerServing recipe={recipe} userId={userId} />
@@ -262,6 +281,7 @@ const styles = StyleSheet.create({
     paddingBottom: space[24] * 2,
     gap: space[16],
   },
+  accessories: { flexDirection: 'row', gap: space[8] },
   round: {
     width: control.round,
     height: control.round,

@@ -12,7 +12,7 @@ import {
 } from '@cran/shared';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
-import { X } from 'lucide-react-native';
+import { Star, X } from 'lucide-react-native';
 import { type ReactNode, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -21,9 +21,24 @@ import { useSessionUserId } from '../../auth';
 import { localDb, useLocalQuery } from '../../db';
 import { addEntries, useAddSelection } from '../../journal';
 import { Sentry } from '../../lib/sentry';
-import { readRecipe, type RecipeDetail, servingsLabel } from '../../recipes';
+import {
+  isFavoriteRecipe,
+  readRecipe,
+  type RecipeDetail,
+  servingsLabel,
+  setFavoriteRecipe,
+} from '../../recipes';
 import { colors, radius, space, touch } from '../../theme/tokens';
-import { Chip, EmptyState, MenuButton, PrimaryButton, Text, TextField, ValueTile } from '../../ui';
+import {
+  Chip,
+  EmptyState,
+  IconToggle,
+  MenuButton,
+  PrimaryButton,
+  Text,
+  TextField,
+  ValueTile,
+} from '../../ui';
 
 /** 1 or 2 servings, servings typed by hand, or a weighed portion of the cooked dish. */
 type Choice = 1 | 2 | 'other' | 'weigh';
@@ -108,6 +123,9 @@ function LogForm({
   const { t } = useTranslation();
   const userId = useSessionUserId() ?? '';
   const selected = useAddSelection((state) => state.recipes.get(recipe.id));
+  const favorite = useLocalQuery(
+    useCallback(() => isFavoriteRecipe(localDb, userId, recipe.id), [userId, recipe.id]),
+  );
   const canWeigh = recipe.servingWeightG !== null;
   const [initial, initialText] = initialChoice(selected?.amount, weigh && canWeigh);
   const [choice, setChoice] = useState<Choice>(initial);
@@ -289,11 +307,25 @@ function LogForm({
         </Text>
       ) : null}
 
-      <PrimaryButton
-        label={select ? t('recipes.log.confirm') : t('recipes.log.add', { kcal })}
-        disabled={!portion}
-        onPress={confirm}
-      />
+      <View style={styles.actions}>
+        <IconToggle
+          icon={Star}
+          label={t('recipes.favorite')}
+          value={favorite}
+          onValueChange={(on) => {
+            setFavoriteRecipe(localDb, userId, recipe.id, on);
+          }}
+          color="protein"
+          background="proteinSoft"
+        />
+        <View style={styles.confirm}>
+          <PrimaryButton
+            label={select ? t('recipes.log.confirm') : t('recipes.log.add', { kcal })}
+            disabled={!portion}
+            onPress={confirm}
+          />
+        </View>
+      </View>
     </ScrollView>
   );
 }
@@ -313,5 +345,7 @@ const styles = StyleSheet.create({
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[8] },
   values: { flexDirection: 'row', gap: space[8] },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: space[12] },
+  confirm: { flex: 1 },
   meal: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

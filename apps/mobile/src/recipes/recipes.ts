@@ -227,7 +227,7 @@ export function setRecipeCookedWeight(
   updateRecipe(db, userId, id, { cookedWeightG });
 }
 
-/** Soft-deletes a recipe and its ingredients; the entries already logged keep their values. */
+/** Soft-deletes a recipe, its ingredients and its star; the entries already logged keep their values. */
 export function deleteRecipe(db: LocalDatabase, userId: string, id: string): void {
   const now = new Date();
   db.transaction((tx) => {
@@ -239,6 +239,16 @@ export function deleteRecipe(db: LocalDatabase, userId: string, id: string): voi
       .set({ deletedAt: now, updatedAt: now })
       .where(
         and(eq(schema.recipeIngredients.recipeId, id), isNull(schema.recipeIngredients.deletedAt)),
+      )
+      .run();
+    tx.update(schema.favorites)
+      .set({ deletedAt: now, updatedAt: now })
+      .where(
+        and(
+          eq(schema.favorites.recipeId, id),
+          eq(schema.favorites.userId, userId),
+          isNull(schema.favorites.deletedAt),
+        ),
       )
       .run();
   });
