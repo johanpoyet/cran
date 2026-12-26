@@ -26,6 +26,9 @@ export const colors = {
   warning: '#9A4A00',
   warningSoft: '#FFF1E6',
   danger: '#C0362C',
+  /** Heart of Apple Health (icon only). */
+  health: '#E0457B',
+  healthSoft: '#FDECF2',
   track: '#E9EBF1',
   /** Separator on the accent hero card. */
   onAccentDivider: 'rgba(255, 255, 255, 0.3)',

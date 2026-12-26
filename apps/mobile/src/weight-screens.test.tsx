@@ -6,12 +6,15 @@ import { Alert } from 'react-native';
 import WeightScreen from './app/(tabs)/weight';
 import WeighInSheet from './app/weigh-in';
 import type { LocalDatabase } from './db/types';
+import { healthAvailable, readHealthWeights } from './health/client';
 import { setSession, signedIn } from './test/fake-auth-client';
 import { createLocalDatabase } from './test/local-database';
 import { addWeighIn, readWeighIns } from './weight/weigh-ins';
 
 jest.mock('./auth/client', () => jest.requireActual<object>('./test/fake-auth-client'));
 jest.mock('expo-crypto', () => ({
+  CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
+  digestStringAsync: () => Promise.resolve('ab'.repeat(32)),
   getRandomBytes: (count: number) =>
     Uint8Array.from({ length: count }, () => Math.floor(Math.random() * 256)),
 }));
@@ -35,6 +38,8 @@ let db: LocalDatabase;
 beforeEach(async () => {
   jest.restoreAllMocks();
   jest.useFakeTimers({ now });
+  jest.mocked(healthAvailable).mockReturnValue(false);
+  jest.mocked(readHealthWeights).mockResolvedValue([]);
   db = await createLocalDatabase();
   mockDb.current = db;
 });
@@ -160,5 +165,53 @@ describe('Pesées (S7-1)', () => {
   it('says when the weigh-in no longer exists', async () => {
     await open({ pathname: '/weigh-in', params: { id: 'gone' } });
     expect(screen.getByText('Cette pesée n’existe plus.')).toBeOnTheScreen();
+  });
+});
+
+describe('Apple Santé (S7-2)', () => {
+  const importButton = () => screen.queryByRole('button', { name: 'Importer depuis Apple Santé' });
+
+  it('imports the weights from the card, which then goes away', async () => {
+    jest.mocked(healthAvailable).mockReturnValue(true);
+    jest
+      .mocked(readHealthWeights)
+      .mockResolvedValue([{ uuid: 'A', weightKg: 68.6, measuredAt: now }]);
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await open();
+
+    await fireEvent.press(button('Importer depuis Apple Santé'));
+
+    expect(await screen.findByText('Aujourd’hui · 7h52')).toBeOnTheScreen();
+    expect(alert).toHaveBeenCalledWith('Apple Santé est relié', '1 pesée importée.');
+    expect(importButton()).toBeNull();
+  });
+
+  it('explains where to allow the reading when nothing is found', async () => {
+    jest.mocked(healthAvailable).mockReturnValue(true);
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await open();
+
+    await fireEvent.press(button('Importer depuis Apple Santé'));
+
+    expect(alert).toHaveBeenCalledWith(
+      'Aucune pesée trouvée',
+      expect.stringContaining('puis active Poids'),
+    );
+  });
+
+  it('says when Apple Health cannot be read', async () => {
+    jest.mocked(healthAvailable).mockReturnValue(true);
+    jest.mocked(readHealthWeights).mockRejectedValue(new Error('Health'));
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await open();
+
+    await fireEvent.press(button('Importer depuis Apple Santé'));
+
+    expect(alert).toHaveBeenCalledWith('Import impossible', expect.any(String));
+  });
+
+  it('is not offered without Apple Health', async () => {
+    await open();
+    expect(importButton()).toBeNull();
   });
 });

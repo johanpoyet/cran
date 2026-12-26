@@ -19,6 +19,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuthStatus, useSessionUserId } from '../auth';
 import { localDb, useLocalDatabase } from '../db';
+import { useHealthImport } from '../health';
 import { initSentry, Sentry } from '../lib/sentry';
 import { useSync } from '../sync';
 import { colors, radius, space } from '../theme/tokens';
@@ -48,9 +49,12 @@ function RootLayout() {
   });
   const { t } = useTranslation();
   const authStatus = useAuthStatus();
-  const databaseStatus = useLocalDatabase(localDb, useSessionUserId());
+  const userId = useSessionUserId();
+  const databaseStatus = useLocalDatabase(localDb, userId);
   // Push and pull with the server while signed in (profile and target included).
   useSync(localDb, authStatus === 'ready' && databaseStatus === 'ready');
+  // New weights of Apple Health, once the import is on.
+  useHealthImport(localDb, userId, authStatus === 'ready' && databaseStatus === 'ready');
   // The splash screen stays up until fonts are loaded, the session is known and the local database
   // is migrated and belongs to the signed-in user.
   const ready =

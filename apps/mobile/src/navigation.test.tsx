@@ -62,6 +62,8 @@ jest.mock('./recipes/log', () => ({
   ...jest.requireActual<object>('./recipes/log'),
   readRecentRecipes: jest.fn(() => []),
 }));
+jest.mock('./health/use-health-import', () => ({ useHealthImport: jest.fn() }));
+jest.mock('./health/import', () => ({ healthImportEnabled: jest.fn(() => false) }));
 jest.mock('./weight/weigh-ins', () => ({ readWeighIns: jest.fn(() => []) }));
 jest.mock('./journal/today', () => ({
   readToday: jest.fn(() => ({ target: null, eaten: {}, meals: [] })),
