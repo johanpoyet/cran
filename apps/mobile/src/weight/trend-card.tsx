@@ -51,7 +51,9 @@ export function TrendCard({ userId, weighIns, now }: WeightCardProps) {
   const averages = series.flatMap(({ trendKg }) => trendKg ?? []);
   const from = averages[0];
   const to = averages.at(-1);
-  const drawn = series.some(({ weightKg, trendKg }) => weightKg !== null || trendKg !== null);
+  // A single day would be a lonely dot in an empty card.
+  const drawn =
+    series.filter(({ weightKg, trendKg }) => weightKg !== null || trendKg !== null).length > 1;
 
   let rateText = t('weight.trend.rateMissing');
   if (rate !== null) {
@@ -85,6 +87,11 @@ export function TrendCard({ userId, weighIns, now }: WeightCardProps) {
         <Text variant="label" color="onAccent">
           {rateText}
         </Text>
+        {drawn ? null : (
+          <Text variant="label" color="onAccent" style={styles.missing}>
+            {t('weight.trend.curveMissing')}
+          </Text>
+        )}
       </View>
       {drawn ? (
         <View style={styles.curve}>
@@ -118,6 +125,7 @@ const styles = StyleSheet.create({
   card: { padding: space[20], gap: space[20] },
   header: { flexDirection: 'row', alignItems: 'flex-start', gap: space[12] },
   reading: { flex: 1 },
+  missing: { marginTop: space[8] },
   curve: { gap: space[16] },
   legend: { flexDirection: 'row', alignItems: 'center', gap: space[8] },
   legendText: { flex: 1 },

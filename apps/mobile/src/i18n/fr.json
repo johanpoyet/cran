@@ -48,6 +48,7 @@
       "rate": "{{rate}} kg / semaine",
       "rateGoal": "{{rate}} kg / semaine · objectif {{goal}}",
       "rateMissing": "Ton rythme s’affichera après une dizaine de jours de pesées.",
+      "curveMissing": "Ta courbe apparaîtra dès 2 jours de pesée sur les 14 derniers.",
       "on_track": "Dans le rythme",
       "too_fast": "Trop vite",
       "too_slow": "Trop lent",

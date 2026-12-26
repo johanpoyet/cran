@@ -263,10 +263,19 @@ describe('Tendance et objectif adaptatif (S7-4)', () => {
 
     expect(screen.getByText('Dernière pesée · Hier')).toBeOnTheScreen();
     expect(screen.getByText(/Ton rythme s’affichera après/)).toBeOnTheScreen();
+    // One day is not a curve.
+    expect(screen.getByText(/Ta courbe apparaîtra dès 2 jours/)).toBeOnTheScreen();
+    expect(screen.queryByRole('image')).toBeNull();
+    expect(screen.queryByText('Objectif adaptatif')).toBeNull();
+  });
+
+  it('draws the weigh-ins from two days on, before there is a trend', async () => {
+    weighDaily(2, 0.04);
+    await open();
     expect(
       screen.getByRole('image', { name: 'Courbe des pesées des 14 derniers jours' }),
     ).toBeOnTheScreen();
-    expect(screen.queryByText('Objectif adaptatif')).toBeNull();
+    expect(screen.queryByText(/Ta courbe apparaîtra/)).toBeNull();
   });
 
   it('has no curve when nothing was weighed for two weeks', async () => {

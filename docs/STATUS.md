@@ -354,6 +354,7 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
 - **2026-12-26 · Écran Poids (S7-4)** :
   - objectif affiché à +0,23 kg / semaine pour +1 kg par mois (formule de la section 6), et non +0,25 comme sur la maquette ;
   - trait épais : la moyenne 7 jours de chaque jour, pas une droite ; l'échelle couvre 1 kg au moins, pour ne pas grossir les variations d'eau ;
+  - courbe remplacée par un message tant qu'il n'y a pas 2 jours à tracer sur les 14 (retour de Johan sur iPhone : un point seul dans une carte vide) ;
   - badge : rythme réel du jour, pas le statut enregistré le lundi ; sans assez de pesées, la carte montre la dernière pesée et ni rythme ni badge ;
   - progression du mois : tendance du jour moins tendance du 1er, ou de la première pesée du mois s'il n'y en a pas eu dans la semaine d'avant ;
   - maintien noté « selon ton profil » tant qu'il vient de la formule, « sur tes 21 derniers jours » ensuite ;
