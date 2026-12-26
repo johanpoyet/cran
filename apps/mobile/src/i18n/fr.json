@@ -33,7 +33,37 @@
   },
   "weight": {
     "title": "Poids",
-    "empty": "Ta courbe de poids et ton objectif adaptatif arrivent bientôt."
+    "empty": "Ajoute ta première pesée, le matin à jeun de préférence.",
+    "add": "Pesée",
+    "addLabel": "Ajouter une pesée",
+    "list": "Pesées",
+    "moment": "{{day}} · {{time}}",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "editHint": "Modifier ou supprimer cette pesée",
+    "more": "Voir plus de pesées"
+  },
+  "weighIn": {
+    "title": "Nouvelle pesée",
+    "editTitle": "Modifier la pesée",
+    "close": "Fermer",
+    "weight": "Poids en kg",
+    "last": "Dernière pesée : {{weight}}",
+    "day": "Jour",
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "time": "Heure",
+    "save": "Enregistrer",
+    "delete": "Supprimer la pesée",
+    "deleteTitle": "Supprimer la pesée de {{weight}} ?",
+    "deleteMessage": "Elle ne comptera plus dans ta tendance.",
+    "deleteConfirm": "Supprimer",
+    "cancel": "Annuler",
+    "invalidWeight": "Le poids doit être compris entre 30 et 250 kg.",
+    "invalidTime": "Écris l’heure comme 7h52.",
+    "future": "Cette heure n’est pas encore passée.",
+    "missing": "Cette pesée n’existe plus.",
+    "error": "La pesée n’a pas pu être enregistrée. Réessaie."
   },
   "profile": {
     "title": "Objectifs",

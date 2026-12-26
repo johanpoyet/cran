@@ -37,3 +37,15 @@ export function weekStart(key: string): string {
   date.setUTCDate(date.getUTCDate() - daysSinceMonday);
   return date.toISOString().slice(0, 10);
 }
+
+/** The day `days` after (or before, when negative) a day "YYYY-MM-DD". */
+export function addDays(key: string, days: number): string {
+  const date = parseDateKey(key);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Calendar days from one day to another ("YYYY-MM-DD"), negative when `to` is earlier. */
+export function daysBetween(from: string, to: string): number {
+  return (parseDateKey(to).getTime() - parseDateKey(from).getTime()) / 86_400_000;
+}

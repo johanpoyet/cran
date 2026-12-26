@@ -9,9 +9,10 @@ export interface ChipProps {
   selected?: boolean;
   /**
    * "outline" (default): white with a border, dark when selected (meal picker). "soft": blue
-   * value ("1 galette = 50 g"). "dashed": action to add an item ("+ Ajouter une portion").
+   * value ("1 galette = 50 g"). "dashed": action to add an item ("+ Ajouter une portion"). "dark":
+   * main action of a screen header ("+ Pesée").
    */
-  variant?: 'outline' | 'soft' | 'dashed';
+  variant?: 'outline' | 'soft' | 'dashed' | 'dark';
   /** Icon before the label ("Semaine" with a calendar). */
   icon?: LucideIcon;
   onPress?: () => void;
@@ -19,7 +20,12 @@ export interface ChipProps {
   accessibilityHint?: string;
 }
 
-const LABEL_COLOR = { outline: 'text', soft: 'accent', dashed: 'textMuted' } as const;
+const LABEL_COLOR = {
+  outline: 'text',
+  soft: 'accent',
+  dashed: 'textMuted',
+  dark: 'onAccent',
+} as const;
 
 export function Chip({
   label,
@@ -74,6 +80,7 @@ const styles = StyleSheet.create({
   outline: {},
   soft: { borderColor: colors.accentSoft, backgroundColor: colors.accentSoft },
   dashed: { borderStyle: 'dashed', borderColor: colors.textMuted },
+  dark: { borderColor: colors.text, backgroundColor: colors.text },
   selected: {
     backgroundColor: colors.text,
     borderColor: colors.text,

@@ -13,9 +13,19 @@ export interface ListRowProps {
   separator?: boolean;
   /** Opens another screen: the row becomes a button with a chevron ("Mes recettes"). */
   onPress?: () => void;
+  /** Bold value on the right, in place of the chevron ("68,6 kg"). */
+  value?: string;
+  accessibilityHint?: string;
 }
 
-export function ListRow({ title, leading, separator = false, onPress }: ListRowProps) {
+export function ListRow({
+  title,
+  leading,
+  separator = false,
+  onPress,
+  value,
+  accessibilityHint,
+}: ListRowProps) {
   const style = [styles.row, separator && styles.separator];
   const content = (
     <>
@@ -23,13 +33,19 @@ export function ListRow({ title, leading, separator = false, onPress }: ListRowP
       <Text variant="body" style={styles.title}>
         {title}
       </Text>
-      {onPress ? <ChevronRight color={colors.textMuted} size={control.iconSize} /> : null}
+      {value ? (
+        <Text variant="body" weight={800}>
+          {value}
+        </Text>
+      ) : null}
+      {onPress && !value ? <ChevronRight color={colors.textMuted} size={control.iconSize} /> : null}
     </>
   );
   return onPress ? (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={title}
+      accessibilityLabel={value ? `${title}, ${value}` : title}
+      {...(accessibilityHint ? { accessibilityHint } : {})}
       onPress={onPress}
       style={({ pressed }) => [...style, pressed && styles.pressed]}
     >

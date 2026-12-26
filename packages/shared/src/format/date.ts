@@ -15,3 +15,12 @@ export function formatDayLabel(date: Date): string {
 export function formatTime(date: Date): string {
   return `${String(date.getHours())}h${String(date.getMinutes()).padStart(2, '0')}`;
 }
+
+/** Time typed by hand: "7h52", "7:52", "7 h 52" or "7h". Null when it is not a time of day. */
+export function parseTime(text: string): { hours: number; minutes: number } | null {
+  const match = /^(\d{1,2})\s*[h:]\s*(\d{2})?$/i.exec(text.trim());
+  if (!match) return null;
+  const hours = Number(match[1]);
+  const minutes = Number(match[2] ?? 0);
+  return hours < 24 && minutes < 60 ? { hours, minutes } : null;
+}

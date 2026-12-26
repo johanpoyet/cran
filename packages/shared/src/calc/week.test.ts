@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isDateKey, localDateKey, weekStart } from './week';
+import { addDays, daysBetween, isDateKey, localDateKey, weekStart } from './week';
 
 describe('localDateKey', () => {
   it('uses the local calendar day, zero-padded', () => {
@@ -25,5 +25,18 @@ describe('weekStart', () => {
 
   it('accepts real days', () => {
     expect(isDateKey('2028-02-29')).toBe(true);
+  });
+});
+
+describe('addDays and daysBetween', () => {
+  it.each([
+    ['2026-12-26', -1, '2026-12-25'],
+    ['2026-12-31', 1, '2027-01-01'],
+    ['2028-02-28', 1, '2028-02-29'], // leap year
+    ['2026-10-26', -7, '2026-10-19'], // across a clock change
+    ['2026-10-26', 0, '2026-10-26'],
+  ])('%s %i day(s) → %s', (from, days, to) => {
+    expect(addDays(from, days)).toBe(to);
+    expect(daysBetween(from, to)).toBe(days);
   });
 });

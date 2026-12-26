@@ -89,6 +89,7 @@ function RootLayout() {
             <Stack.Screen name="food/[id]" options={SHEET} />
             <Stack.Screen name="quick-add" options={SHEET} />
             <Stack.Screen name="water" options={SHEET} />
+            <Stack.Screen name="weigh-in" options={SHEET} />
             <Stack.Screen name="food/new" />
             <Stack.Screen name="recipes/index" />
             <Stack.Screen name="recipes/[id]" />

@@ -2,15 +2,15 @@
 
 ## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État    | PR  |
-| ----------------------------------- | ------- | --- |
-| S7-1 Pesées                         | à faire |     |
-| S7-2 Apple Santé / Health Connect   | à faire |     |
-| S7-3 Calculs                        | à faire |     |
-| S7-4 Écran Poids                    | à faire |     |
-| S7-5 Recalcul du lundi              | à faire |     |
-| S7-6 Journal                        | à faire |     |
-| S7-7 Mensurations et photos locales | à faire |     |
+| Story                               | État     | PR                    |
+| ----------------------------------- | -------- | --------------------- |
+| S7-1 Pesées                         | en cours | `feat/S7-1-weigh-ins` |
+| S7-2 Apple Santé / Health Connect   | à faire  |                       |
+| S7-3 Calculs                        | à faire  |                       |
+| S7-4 Écran Poids                    | à faire  |                       |
+| S7-5 Recalcul du lundi              | à faire  |                       |
+| S7-6 Journal                        | à faire  |                       |
+| S7-7 Mensurations et photos locales | à faire  |                       |
 
 ## Sprints terminés
 
@@ -325,6 +325,14 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - supprimer une recette retire aussi son étoile (suppression logique) ;
   - ni migration ni changement d'API : `favorites.recipe_id` existe et se synchronise depuis S4.
 - **2026-12-26 · S6-4 vérifiée sur iPhone** : checklist de 6 points validée par Johan, PR #45 mergée.
+- **2026-12-26 · Pesées** (feuille non dessinée ; bouton et liste d'après la maquette 21) :
+  - « + Pesée » ouvre une feuille : poids au clavier avec la dernière pesée en rappel, jour (− / +, 365 jours en arrière au plus) et heure (« 7h52 » ou « 7:52 »), maintenant par défaut ; ni date ni heure à venir ;
+  - pas de sélecteur de date natif : il aurait demandé un nouveau build ;
+  - poids de 30 à 250 kg, comme à l'onboarding, arrondi à 2 décimales et affiché avec une seule dans la liste ;
+  - toucher une pesée ouvre la même feuille pour la modifier ou la supprimer (confirmation, suppression logique) ;
+  - plusieurs pesées par jour sont gardées ; la tendance prendra la première du matin (S7-3) ;
+  - la liste montre 30 pesées, puis 30 de plus à la demande ; la carte de tendance et l'objectif adaptatif arrivent avec S7-4 ;
+  - ni migration ni changement d'API : `weigh_ins` se synchronise depuis S4.
 
 ## Rétros
 
