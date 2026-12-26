@@ -3,22 +3,28 @@ import { router } from 'expo-router';
 import { Plus } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useSessionUserId } from '../../auth';
+import { lastMeasuredLabel, readMeasurements } from '../../body';
 import { localDb, useLocalQuery } from '../../db';
 import { HealthCard } from '../../health';
-import { Chip, EmptyState, LinkButton, ListRow, Screen, Text } from '../../ui';
+import { space } from '../../theme/tokens';
+import { Card, Chip, EmptyState, LinkButton, ListRow, Screen, Text } from '../../ui';
 import { AdaptiveCard, dayLabel, readWeighIns, TrendCard } from '../../weight';
 
 const PAGE = 30;
 
-// "Poids" (mockup 21): the trend and the adaptive target (S7-4), the import from Apple Health until
-// it is on (S7-2), and the list of weigh-ins, touch one to change it (S7-1).
+// "Poids" (mockup 21): the trend and the adaptive target (S7-4), the measurements and photos (S7-7),
+// the import from Apple Health until it is on (S7-2), and the list of weigh-ins, touch one to change
+// it (S7-1).
 export default function WeightScreen() {
   const { t } = useTranslation();
   const userId = useSessionUserId() ?? '';
   const weighIns = useLocalQuery(useCallback(() => readWeighIns(localDb, userId), [userId]));
+  const lastMeasured = useLocalQuery(
+    useCallback(() => readMeasurements(localDb, userId)[0]?.date, [userId]),
+  );
   const [shown, setShown] = useState(PAGE);
   const now = new Date();
 
@@ -39,6 +45,15 @@ export default function WeightScreen() {
     >
       <TrendCard userId={userId} weighIns={weighIns} now={now} />
       <AdaptiveCard userId={userId} weighIns={weighIns} now={now} />
+      <Card style={styles.body}>
+        <ListRow
+          title={t('body.title')}
+          subtitle={lastMeasuredLabel(t, lastMeasured, now)}
+          onPress={() => {
+            router.push('/weight/body');
+          }}
+        />
+      </Card>
       <HealthCard userId={userId} />
       {weighIns.length === 0 ? (
         <EmptyState message={t('weight.empty')} />
@@ -75,3 +90,7 @@ export default function WeightScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  body: { paddingVertical: space[4] },
+});

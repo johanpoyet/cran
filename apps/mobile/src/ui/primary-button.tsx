@@ -20,6 +20,8 @@ export interface PrimaryButtonProps {
   icon?: LucideIcon;
   /** Colour of the icon, that of the label by default (pink heart of Apple Health). */
   iconColor?: ColorToken;
+  /** Narrower sides, for two buttons in a row of a card. */
+  compact?: boolean;
 }
 
 export function PrimaryButton({
@@ -31,6 +33,7 @@ export function PrimaryButton({
   accessibilityHint,
   icon: Icon,
   iconColor,
+  compact = false,
 }: PrimaryButtonProps) {
   const outline = variant === 'outline';
   const soft = variant === 'soft';
@@ -48,6 +51,7 @@ export function PrimaryButton({
         styles.button,
         outline && styles.outline,
         soft && styles.soft,
+        compact && styles.compact,
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
@@ -88,6 +92,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   soft: { backgroundColor: colors.bg },
+  compact: { paddingHorizontal: space[14] },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.4 },
 });

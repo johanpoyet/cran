@@ -51,7 +51,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-camera',
       {
         cameraPermission:
-          'Cran utilise l’appareil photo pour scanner le code-barres des produits que tu manges.',
+          'Cran utilise l’appareil photo pour scanner le code-barres des produits et prendre tes photos d’évolution, gardées sur ton téléphone.',
         microphonePermission: false,
         recordAudioAndroid: false,
       },

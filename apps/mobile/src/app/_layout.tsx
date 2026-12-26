@@ -98,6 +98,9 @@ function RootLayout() {
             <Stack.Screen name="quick-add" options={SHEET} />
             <Stack.Screen name="water" options={SHEET} />
             <Stack.Screen name="weigh-in" options={SHEET} />
+            <Stack.Screen name="weight/measurement" options={SHEET} />
+            <Stack.Screen name="weight/body" />
+            <Stack.Screen name="weight/compare" />
             <Stack.Screen name="food/new" />
             <Stack.Screen name="recipes/index" />
             <Stack.Screen name="recipes/[id]" />
@@ -106,6 +109,14 @@ function RootLayout() {
             <Stack.Screen name="recipes/log" options={SHEET} />
             <Stack.Screen
               name="scan"
+              options={{ presentation: 'fullScreenModal', contentStyle: styles.scan }}
+            />
+            <Stack.Screen
+              name="weight/camera"
+              options={{ presentation: 'fullScreenModal', contentStyle: styles.scan }}
+            />
+            <Stack.Screen
+              name="weight/photo"
               options={{ presentation: 'fullScreenModal', contentStyle: styles.scan }}
             />
           </Stack.Protected>

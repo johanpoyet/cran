@@ -20,6 +20,7 @@ import ProfileScreen from './app/(tabs)/profile';
 import WeightScreen from './app/(tabs)/weight';
 import AddSheet from './app/add';
 import NewFoodScreen from './app/food/new';
+import { countPhotos } from './body/photos';
 import { clearLocalData } from './db/local-data';
 import { useLocalDatabase } from './db/use-local-database';
 import { pendingCount } from './sync/queue';
@@ -61,6 +62,11 @@ jest.mock('./templates/templates', () => ({
 jest.mock('./recipes/log', () => ({
   ...jest.requireActual<object>('./recipes/log'),
   readRecentRecipes: jest.fn(() => []),
+}));
+jest.mock('./body/measurements', () => ({ readMeasurements: jest.fn(() => []) }));
+jest.mock('./body/photos', () => ({
+  ...jest.requireActual<object>('./body/photos'),
+  countPhotos: jest.fn(() => 0),
 }));
 jest.mock('./health/use-health-import', () => ({ useHealthImport: jest.fn() }));
 jest.mock('./health/import', () => ({ healthImportEnabled: jest.fn(() => false) }));
@@ -189,6 +195,22 @@ describe('navigation guard', () => {
     });
     expect(authClient.signOut).toHaveBeenCalled();
     jest.mocked(pendingCount).mockReturnValue(0);
+  });
+
+  it('warns before signing out with progress photos, kept nowhere else', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockClear();
+    jest.mocked(authClient.signOut).mockClear();
+    jest.mocked(countPhotos).mockReturnValueOnce(3);
+    setSession(signedIn);
+    await renderApp('/profile');
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }));
+
+    expect(alert.mock.calls[0]?.slice(0, 2)).toEqual([
+      'Tes photos seront supprimées',
+      'Tes 3 photos d’évolution n’existent que sur ce téléphone : elles seront supprimées.',
+    ]);
+    expect(authClient.signOut).not.toHaveBeenCalled();
   });
 
   it('explains when the local database cannot be opened', async () => {

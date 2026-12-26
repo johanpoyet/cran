@@ -40,6 +40,11 @@ export function formatKg(kg: number): string {
   return `${weightFormat.format(kg)}\u00a0kg`;
 }
 
+/** At most one decimal: "36,5 cm", "98 cm". */
+export function formatCm(cm: number): string {
+  return `${formatDecimal(cm)}\u00a0cm`;
+}
+
 /**
  * Number typed on a French keyboard: "2,5" or "2.5", spaces allowed ("1 200"). Null when the text
  * is not a plain non-negative decimal number.

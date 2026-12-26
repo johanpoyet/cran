@@ -1,5 +1,6 @@
 import { eq } from 'drizzle-orm';
 
+import { deleteAllPhotoFiles } from '../body/photo-files';
 import { notifyLocalChange } from './changes';
 import * as schema from './schema';
 import type { LocalDatabase } from './types';
@@ -26,12 +27,13 @@ const TABLES = [
   schema.localMeta,
 ];
 
-/** Deletes every row of the device: on sign-out, or when another account signs in. */
+/** Deletes every row of the device and the progress photos: on sign-out, or when another account signs in. */
 export function clearLocalData(db: LocalDatabase): void {
   db.transaction((tx) => {
     for (const table of TABLES) tx.delete(table).run();
   });
   notifyLocalChange();
+  deleteAllPhotoFiles();
 }
 
 /**

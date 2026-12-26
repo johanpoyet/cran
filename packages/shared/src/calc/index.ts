@@ -7,6 +7,7 @@ export * from './initial-target';
 export * from './journal';
 export * from './macros';
 export * from './meal';
+export * from './measurements';
 export * from './nutrition';
 export * from './recipe';
 export * from './rounding';
