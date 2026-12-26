@@ -2,13 +2,13 @@
 
 ## Sprint en cours : S8 — Rappels, widget, réglages
 
-| Story                                    | État     | PR                    |
-| ---------------------------------------- | -------- | --------------------- |
-| S8-1 Rappels locaux                      | en revue | `feat/S8-1-reminders` |
-| S8-2 Widget iOS                          | à faire  |                       |
-| S8-3 Écran Objectifs                     | à faire  |                       |
-| S8-4 Export CSV et suppression du compte | à faire  |                       |
-| S8-5 Pages légales                       | à faire  |                       |
+| Story                                    | État     | PR                 |
+| ---------------------------------------- | -------- | ------------------ |
+| S8-1 Rappels locaux                      | en revue | #55                |
+| S8-2 Widget iOS                          | en revue | `feat/S8-2-widget` |
+| S8-3 Écran Objectifs                     | à faire  |                    |
+| S8-4 Export CSV et suppression du compte | à faire  |                    |
+| S8-5 Pages légales                       | à faire  |                    |
 
 ## Sprints terminés
 
@@ -403,6 +403,13 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - toucher un rappel ouvre la feuille d'ajout, la pesée ou le journal ; toucher son texte dans « Objectifs » change son heure ;
   - l'autorisation se demande depuis la carte des rappels (onglet Objectifs), pas au lancement ; `enableRemoteNotifications: false`, car aucun serveur n'envoie de notification ;
   - la déconnexion annule tous les rappels du téléphone.
+- **2026-12-26 · Widget iOS (S8-2)** : SwiftUI dans `apps/mobile/targets/widget`, avec `@bacons/apple-targets` comme prévu par la spec ; petit et moyen formats, aucune maquette.
+  - l'app écrit aujourd'hui et les 6 jours suivants dans l'App Group `group.fr.johanpoyet.cran`, au lancement, au retour dans l'app et à chaque changement local qui modifie ces valeurs ; le widget passe donc seul au jour suivant à minuit, bonus de séance compris ;
+  - après 7 jours sans ouvrir l'app, ou une fois déconnecté, il affiche « Ouvre l'app pour voir ta journée. » ; la déconnexion efface ses données ;
+  - toucher le widget ouvre la feuille d'ajout par-dessus « Ta journée » ;
+  - une saisie faite sur un autre téléphone n'apparaît qu'après une synchro sur celui-ci ;
+  - les textes du widget sont dans le code Swift, pas dans `fr.json`, que l'extension ne peut pas lire ; ses couleurs reprennent les valeurs de `tokens.ts` ;
+  - iOS 17 au minimum pour le widget.
 
 ## Rétros
 

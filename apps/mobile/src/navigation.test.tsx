@@ -1,8 +1,9 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { Alert } from 'react-native';
 
-import RootLayout from './app/_layout';
+import RootLayout, { unstable_settings } from './app/_layout';
 import AuthLayout from './app/(auth)/_layout';
 import EmailScreen from './app/(auth)/email';
 import SignInScreen from './app/(auth)/sign-in';
@@ -70,6 +71,7 @@ jest.mock('./body/photos', () => ({
 }));
 jest.mock('./profile/settings', () => ({ readReminders: jest.fn(() => null) }));
 jest.mock('./reminders/use-reminders', () => ({ useReminders: jest.fn() }));
+jest.mock('./widget/use-widget', () => ({ useWidget: jest.fn() }));
 jest.mock('./health/use-health-import', () => ({ useHealthImport: jest.fn() }));
 jest.mock('./health/import', () => ({ healthImportEnabled: jest.fn(() => false) }));
 jest.mock('./weight/weigh-ins', () => ({ readWeighIns: jest.fn(() => []) }));
@@ -109,7 +111,7 @@ jest.mock('expo-apple-authentication', () => {
 function renderApp(initialUrl = '/') {
   return renderRouter(
     {
-      _layout: () => <RootLayout />,
+      _layout: { default: () => <RootLayout />, unstable_settings },
       '(auth)/_layout': AuthLayout,
       '(auth)/sign-in': SignInScreen,
       '(auth)/email': EmailScreen,
@@ -169,6 +171,17 @@ describe('navigation guard', () => {
       setSession(signedOut);
     });
     expect(screen).toHavePathname('/sign-in');
+  });
+
+  it('opens the add sheet from the widget, on top of the tabs', async () => {
+    setSession(signedIn);
+    await renderApp('/add');
+    expect(screen).toHavePathname('/add');
+
+    await act(() => {
+      router.back();
+    });
+    expect(screen).toHavePathname('/');
   });
 
   it('signs out from the profile tab', async () => {

@@ -32,6 +32,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     supportsTablet: false,
     usesAppleSignIn: true,
     config: { usesNonExemptEncryption: false },
+    // Shared with the widget (targets/widget).
+    entitlements: { 'com.apple.security.application-groups': ['group.fr.johanpoyet.cran'] },
   },
   android: {
     package: 'fr.johanpoyet.cran',
@@ -77,6 +79,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         backgroundColor: '#3554F5',
       },
     ],
+    '@bacons/apple-targets',
     '@sentry/react-native/expo',
   ],
   experiments: { typedRoutes: true },

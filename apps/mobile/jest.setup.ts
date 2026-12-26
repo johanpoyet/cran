@@ -24,6 +24,9 @@ jest.mock('./src/reminders/client', () => ({
   clearTappedReminder: jest.fn(),
 }));
 
+// The widget reads a native storage.
+jest.mock('./src/widget/client', () => ({ writeWidget: jest.fn() }));
+
 // Apple Health is native: absent by default, as on a device without it.
 jest.mock('./src/health/client', () => ({
   healthAvailable: jest.fn(() => false),

@@ -26,8 +26,12 @@ import { useSync } from '../sync';
 import { colors, radius, space } from '../theme/tokens';
 import { EmptyState } from '../ui';
 import { useWeekTarget } from '../weight';
+import { useWidget } from '../widget';
 
 initSentry();
+
+/** The widget opens /add directly: the tabs are put under the sheet, to close it onto them. */
+export const unstable_settings = { anchor: '(tabs)' };
 
 const HOME = { signedOut: '/sign-in', onboarding: '/rate', ready: '/' } as const;
 
@@ -61,6 +65,8 @@ function RootLayout() {
   useWeekTarget(localDb, userId, authStatus === 'ready' && databaseStatus === 'ready');
   // Reminders of the coming days, planned again at each change.
   useReminders(localDb, userId, authStatus, databaseStatus === 'ready');
+  // What is left to eat, on the home screen.
+  useWidget(localDb, userId, authStatus, databaseStatus === 'ready');
   // The splash screen stays up until fonts are loaded, the session is known and the local database
   // is migrated and belongs to the signed-in user.
   const ready =
