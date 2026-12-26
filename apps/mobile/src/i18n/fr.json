@@ -27,6 +27,7 @@
     "noTarget": "Ta cible s’affichera dès que Cran aura pu joindre le serveur une première fois. Vérifie ta connexion.",
     "mealOpenHint": "Ouvre les aliments de ce repas",
     "notice": {
+      "settings": "Cible ajustée à {{target}} ({{change}}) : elle suit le rythme que tu as choisi.",
       "too_slow": "Cible ajustée à {{target}} ({{change}}) : tu prends un peu moins vite que prévu.",
       "too_fast": "Cible ajustée à {{target}} ({{change}}) : tu prends un peu plus vite que prévu.",
       "measured": "Cible ajustée à {{target}} ({{change}}) : elle suit ce que tu dépenses vraiment, d’après tes dernières semaines.",
@@ -256,8 +257,55 @@
   },
   "profile": {
     "title": "Objectifs",
-    "empty": "Ton rythme, tes macros et tes rappels se régleront ici.",
     "recipes": "Mes recettes"
+  },
+  "goals": {
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "error": "Le réglage n’a pas pu être enregistré. Réessaie.",
+    "missing": "Tes objectifs ne sont pas encore sur ce téléphone.",
+    "rate": {
+      "title": "Prise de masse · Rythme",
+      "option": "+{{rate}} kg",
+      "perMonth": "par mois",
+      "maintenance": "Maintien estimé",
+      "auto": "Auto",
+      "surplus": "Surplus",
+      "kcal": "{{kcal}} kcal",
+      "target": "Cible quotidienne",
+      "fromMonday": "À partir de lundi prochain. Cette semaine, ta cible reste à {{target}}."
+    },
+    "macros": {
+      "title": "Macros",
+      "base": "base {{weight}}",
+      "protein": "Protéines",
+      "fat": "Lipides",
+      "carbs": "Glucides",
+      "rest": "le reste des calories",
+      "shares": "{{protein}} % protéines · {{carbs}} % glucides · {{fat}} % lipides",
+      "fromMonday": "À partir de lundi prochain. Cette semaine : {{protein}} de protéines, {{fat}} de lipides, {{carbs}} de glucides.",
+      "edit": "Modifier les macros",
+      "sheetTitle": "Tes macros",
+      "perDay": "{{grams}} par jour",
+      "lessProtein": "Moins de protéines",
+      "moreProtein": "Plus de protéines",
+      "lessFat": "Moins de lipides",
+      "moreFat": "Plus de lipides",
+      "carbsLeft": "Il reste {{carbs}} de glucides pour atteindre {{target}}.",
+      "tooMuch": "C’est trop pour {{target}} : baisse les protéines ou les lipides.",
+      "when": "Les nouvelles macros s’appliquent à partir de lundi prochain."
+    },
+    "training": {
+      "title": "Cibles jour d’entraînement",
+      "bonus": "+{{kcal}} kcal en glucides les jours de séance",
+      "off": "La même cible tous les jours",
+      "noDays": "Choisis tes jours de séance.",
+      "editHint": "Changer le bonus des jours de séance",
+      "sheetTitle": "Bonus jour de séance",
+      "less": "{{kcal}} kcal de moins",
+      "more": "{{kcal}} kcal de plus",
+      "carbs": "soit {{grams}} de glucides en plus"
+    }
   },
   "reminders": {
     "meal": {

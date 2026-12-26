@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { ruler } from '../theme/tokens';
 import { CameraButton } from './camera-button';
 import { Checkbox } from './checkbox';
+import { ChoiceTile } from './choice-tile';
 import { DayPicker } from './day-picker';
 import { OptionCard } from './option-card';
 import { RulerPicker, tickIndexAt } from './ruler-picker';
@@ -33,6 +34,19 @@ describe('StepHeader', () => {
     expect(screen.getByText('2/5')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Retour' }));
     expect(onBack).toHaveBeenCalled();
+  });
+});
+
+describe('ChoiceTile', () => {
+  it('is a radio button reading its title and caption', async () => {
+    const onPress = jest.fn();
+    await render(
+      <ChoiceTile title="+1 kg" caption="par mois" selected={false} onPress={onPress} />,
+    );
+    const choice = screen.getByRole('radio', { name: '+1 kg par mois' });
+    expect(choice).not.toBeChecked();
+    await fireEvent.press(choice);
+    expect(onPress).toHaveBeenCalled();
   });
 });
 

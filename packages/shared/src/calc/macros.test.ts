@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { macrosForTarget } from './macros';
+import { fitMacros, macrosForTarget, macroShares } from './macros';
 
 describe('macrosForTarget', () => {
   it('matches the reference example of the spec: 68.4 kg, 2 900 kcal → 150 g P, 86 g F, 381 g C', () => {
@@ -58,5 +58,48 @@ describe('macrosForTarget', () => {
     ['fatGPerKg', { targetKcal: 2900, weightKg: 68.4, fatGPerKg: Number.POSITIVE_INFINITY }],
   ])('rejects an invalid %s', (_, input) => {
     expect(() => macrosForTarget(input)).toThrow(RangeError);
+  });
+});
+
+describe('fitMacros', () => {
+  it('gives the rest of the target to the carbs', () => {
+    expect(fitMacros(2900, { proteinG: 150, fatG: 86 })).toEqual({
+      proteinG: 150,
+      fatG: 86,
+      carbsG: 381,
+    });
+  });
+
+  it('lowers the fat, then the protein, when the target is too low', () => {
+    expect(fitMacros(1000, { proteinG: 150, fatG: 86 })).toEqual({
+      proteinG: 150,
+      fatG: 44,
+      carbsG: 1,
+    });
+    expect(fitMacros(500, { proteinG: 150, fatG: 86 })).toEqual({
+      proteinG: 125,
+      fatG: 0,
+      carbsG: 0,
+    });
+  });
+});
+
+describe('macroShares', () => {
+  it('adds up to 100', () => {
+    // 20.7 %, 52.6 % and 26.7 %: rounding each one would give 101.
+    expect(macroShares({ proteinG: 150, carbsG: 381, fatG: 86 })).toEqual({
+      proteinG: 21,
+      carbsG: 52,
+      fatG: 27,
+    });
+    expect(macroShares({ proteinG: 90, carbsG: 0, fatG: 40 })).toEqual({
+      proteinG: 50,
+      carbsG: 0,
+      fatG: 50,
+    });
+  });
+
+  it('refuses an empty target', () => {
+    expect(() => macroShares({ proteinG: 0, carbsG: 0, fatG: 0 })).toThrow(RangeError);
   });
 });

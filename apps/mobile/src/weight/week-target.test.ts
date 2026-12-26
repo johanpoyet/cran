@@ -111,6 +111,29 @@ describe('saveWeekTarget (S7-5)', () => {
     expect(readTargetNotice(db, alice, '2026-12-28')).toBeNull();
   });
 
+  it('applies the settings changed during the week, even without enough data', async () => {
+    insertProfile(db, alice);
+    insertWeekTarget(db, alice, '2026-12-21', 2900);
+    addWeighIn(db, alice, { weightKg: 68.4, measuredAt: new Date(2026, 11, 27, 8) });
+    db.update(schema.profiles).set({ goalRateKgMonth: 0.5, proteinGPerKg: 2 }).run();
+
+    await saveWeekTarget(db, alice, monday);
+
+    expect(targets().at(-1)).toMatchObject({
+      maintenanceKcal: 2650,
+      targetKcal: 2780,
+      proteinG: 137,
+      fatG: 86,
+      carbsG: 364,
+      method: 'formula',
+      status: 'insufficient_data',
+    });
+    expect(readTargetNotice(db, alice, '2026-12-28')).toMatchObject({
+      changeKcal: -120,
+      reason: 'settings',
+    });
+  });
+
   it('runs once a week, with the same id on every phone', async () => {
     insertProfile(db, alice);
     insertWeekTarget(db, alice, '2026-12-21', 2900);

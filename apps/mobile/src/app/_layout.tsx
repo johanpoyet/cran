@@ -111,6 +111,8 @@ function RootLayout() {
             <Stack.Screen name="water" options={SHEET} />
             <Stack.Screen name="weigh-in" options={SHEET} />
             <Stack.Screen name="reminder/[kind]" options={SHEET} />
+            <Stack.Screen name="goals/macros" options={SHEET} />
+            <Stack.Screen name="goals/bonus" options={SHEET} />
             <Stack.Screen name="weight/measurement" options={SHEET} />
             <Stack.Screen name="weight/body" />
             <Stack.Screen name="weight/compare" />

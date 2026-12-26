@@ -1,5 +1,6 @@
 import { type Food, formatDecimal, formatKcal, parseDecimal, RECIPE_LIMITS } from '@cran/shared';
 import { router, useLocalSearchParams } from 'expo-router';
+import type { TFunction } from 'i18next';
 import { X } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -124,7 +125,7 @@ export default function IngredientSheet() {
   );
 }
 
-function per100g(t: ReturnType<typeof useTranslation>['t'], food: Food): string {
+function per100g(t: TFunction, food: Food): string {
   const values = t('add.per100g', {
     kcal: formatKcal(Math.round(food.kcal100g)),
     protein: formatDecimal(food.protein100g),

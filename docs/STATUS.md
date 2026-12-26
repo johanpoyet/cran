@@ -2,13 +2,13 @@
 
 ## Sprint en cours : S8 — Rappels, widget, réglages
 
-| Story                                    | État     | PR                 |
-| ---------------------------------------- | -------- | ------------------ |
-| S8-1 Rappels locaux                      | en revue | #55                |
-| S8-2 Widget iOS                          | en revue | `feat/S8-2-widget` |
-| S8-3 Écran Objectifs                     | à faire  |                    |
-| S8-4 Export CSV et suppression du compte | à faire  |                    |
-| S8-5 Pages légales                       | à faire  |                    |
+| Story                                    | État     | PR                |
+| ---------------------------------------- | -------- | ----------------- |
+| S8-1 Rappels locaux                      | fait     | #55               |
+| S8-2 Widget iOS                          | fait     | #56               |
+| S8-3 Écran Objectifs                     | en revue | `feat/S8-3-goals` |
+| S8-4 Export CSV et suppression du compte | à faire  |                   |
+| S8-5 Pages légales                       | à faire  |                   |
 
 ## Sprints terminés
 
@@ -410,6 +410,15 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - une saisie faite sur un autre téléphone n'apparaît qu'après une synchro sur celui-ci ;
   - les textes du widget sont dans le code Swift, pas dans `fr.json`, que l'extension ne peut pas lire ; ses couleurs reprennent les valeurs de `tokens.ts` ;
   - iOS 17 au minimum pour le widget.
+- **2026-12-26 · S8-1 et S8-2 vérifiées sur iPhone** (build 0.3.0) : validées par Johan, PR #55 et #56 mergées.
+- **2026-12-26 · Écran Objectifs (S8-3)** : un nouveau rythme ou de nouvelles macros s'appliquent le lundi suivant, décision de Johan ([ADR 0010](adr/0010-reglages-appliques-le-lundi.md)).
+  - les cartes montrent la cible à venir, avec celle de la semaine en cours en dessous ; revenir au réglage d'origine efface l'annonce ;
+  - jours de séance et bonus comptent tout de suite, y compris pour les jours passés du journal, dont la cible se calcule avec les réglages actuels ;
+  - couper puis rallumer le bonus le remet à 150 kcal ;
+  - l'objectif du mois (onglet Poids) et le verdict sur le rythme suivent le nouveau rythme immédiatement ;
+  - feuilles sans maquette : macros par kg et bonus, avec les grammes calculés en direct ; protéines et lipides ne peuvent pas dépasser la cible ;
+  - répartition en pourcentages entiers dont la somme fait 100 ;
+  - « Synchronisable avec tes séances Surcharge » n'est pas repris (hors périmètre de la v1) ; la pastille « J » attend l'écran du compte (S8-4), comme l'export.
 
 ## Rétros
 

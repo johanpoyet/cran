@@ -12,8 +12,11 @@ export interface TargetNotice {
   weekStart: string;
   targetKcal: number;
   changeKcal: number;
-  /** The rate, when it explains the direction of the change; else the measured maintenance does. */
-  reason: 'too_slow' | 'too_fast' | 'measured';
+  /**
+   * A new rate chosen in "Objectifs"; else the measured rate, when it explains the direction of the
+   * change; else the measured maintenance.
+   */
+  reason: 'settings' | 'too_slow' | 'too_fast' | 'measured';
 }
 
 /** Change of target to explain this week; null without one, or once the message was closed. */
@@ -49,6 +52,8 @@ export function readTargetNotice(
   let reason: TargetNotice['reason'] = 'measured';
   if (current.status === 'too_slow' && changeKcal > 0) reason = 'too_slow';
   if (current.status === 'too_fast' && changeKcal < 0) reason = 'too_fast';
+  const surplus = (week: typeof current) => week.targetKcal - week.maintenanceKcal;
+  if (surplus(current) !== surplus(previous)) reason = 'settings';
   return { weekStart: monday, targetKcal: current.targetKcal, changeKcal, reason };
 }
 
