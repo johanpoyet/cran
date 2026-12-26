@@ -4,7 +4,7 @@ import type { SQLiteColumn, SQLiteTable } from 'drizzle-orm/sqlite-core';
 
 import * as schema from '../db/schema';
 
-/** Local table of each synchronised table (weekly targets come from the server only). */
+/** Local table of each synchronised table. */
 export const LOCAL_TABLES: Record<
   SyncTable,
   SQLiteTable & { id: SQLiteColumn; updatedAt: SQLiteColumn }

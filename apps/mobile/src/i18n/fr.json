@@ -25,7 +25,13 @@
     "mealEmptyLabel": "{{meal}}, rien pour l’instant",
     "mealHint": "Ouvre l’ajout d’un aliment pour ce repas",
     "noTarget": "Ta cible s’affichera dès que Cran aura pu joindre le serveur une première fois. Vérifie ta connexion.",
-    "mealOpenHint": "Ouvre les aliments de ce repas"
+    "mealOpenHint": "Ouvre les aliments de ce repas",
+    "notice": {
+      "too_slow": "Cible ajustée à {{target}} ({{change}}) : tu prends un peu moins vite que prévu.",
+      "too_fast": "Cible ajustée à {{target}} ({{change}}) : tu prends un peu plus vite que prévu.",
+      "measured": "Cible ajustée à {{target}} ({{change}}) : elle suit ce que tu dépenses vraiment, d’après tes dernières semaines.",
+      "close": "Fermer ce message"
+    }
   },
   "journal": {
     "title": "Journal",

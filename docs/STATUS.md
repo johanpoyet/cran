@@ -2,15 +2,15 @@
 
 ## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État     | PR                        |
-| ----------------------------------- | -------- | ------------------------- |
-| S7-1 Pesées                         | terminée | #47                       |
-| S7-2 Apple Santé / Health Connect   | terminée | #48                       |
-| S7-3 Calculs                        | terminée | #49                       |
-| S7-4 Écran Poids                    | en revue | `feat/S7-4-weight-screen` |
-| S7-5 Recalcul du lundi              | à faire  |                           |
-| S7-6 Journal                        | à faire  |                           |
-| S7-7 Mensurations et photos locales | à faire  |                           |
+| Story                               | État     | PR                               |
+| ----------------------------------- | -------- | -------------------------------- |
+| S7-1 Pesées                         | terminée | #47                              |
+| S7-2 Apple Santé / Health Connect   | terminée | #48                              |
+| S7-3 Calculs                        | terminée | #49                              |
+| S7-4 Écran Poids                    | terminée | #50                              |
+| S7-5 Recalcul du lundi              | en revue | `feat/S7-5-monday-recalculation` |
+| S7-6 Journal                        | à faire  |                                  |
+| S7-7 Mensurations et photos locales | à faire  |                                  |
 
 ## Sprints terminés
 
@@ -360,6 +360,12 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - progression du mois : tendance du jour moins tendance du 1er, ou de la première pesée du mois s'il n'y en a pas eu dans la semaine d'avant ;
   - maintien noté « selon ton profil » tant qu'il vient de la formule, « selon tes dernières semaines » ensuite ;
   - la ligne « Mensurations & photos » de la maquette arrive avec S7-7.
+- **2026-12-26 · S7-4 vérifiée sur iPhone** : checklist validée par Johan après deux retours (point seul, pesées hebdomadaires), PR #50 mergée.
+- **2026-12-26 · Recalcul du lundi (S7-5)** : calcul sur le téléphone et bandeau en haut de « Ta journée », décisions de Johan ([ADR 0009](adr/0009-cible-de-la-semaine-calculee-sur-le-telephone.md)).
+  - le calcul s'arrête au dimanche ; une donnée ajoutée plus tard compte la semaine suivante ;
+  - sans assez de données, la ligne de la semaine reprend la cible précédente (`insufficient_data`) et aucun message ne s'affiche ;
+  - le message n'accuse le rythme que s'il va dans le sens du changement ; sinon il parle de la dépense mesurée ;
+  - le bandeau se ferme avec une croix, sur ce téléphone seulement, et disparaît à la fin de la semaine.
 
 ## Rétros
 

@@ -4,11 +4,13 @@ import {
   formatInteger,
   formatKcal,
   formatLiters,
+  formatSigned,
   formatTime,
+  localDateKey,
   WATER_GLASS_ML,
 } from '@cran/shared';
 import { router } from 'expo-router';
-import { CalendarDays } from 'lucide-react-native';
+import { CalendarDays, RotateCw } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -23,6 +25,7 @@ import {
   Chip,
   EmptyState,
   HeroCard,
+  InfoBanner,
   MacroTile,
   MealRow,
   ProgressBar,
@@ -32,6 +35,7 @@ import {
   Text,
   WaterCard,
 } from '../../ui';
+import { closeTargetNotice, readTargetNotice } from '../../weight';
 
 const MEAL_COLORS: Record<MealType, { color: ColorToken; background: ColorToken }> = {
   breakfast: { color: 'protein', background: 'proteinSoft' },
@@ -58,6 +62,13 @@ export default function TodayScreen() {
     [userId, today],
   );
   const summary = useLocalQuery(read);
+
+  const notice = useLocalQuery(
+    useCallback(
+      () => (userId ? readTargetNotice(localDb, userId, localDateKey(today)) : null),
+      [userId, today],
+    ),
+  );
 
   const sync = useSyncState();
   const badgeState: SyncBadgeState =
@@ -117,6 +128,22 @@ export default function TodayScreen() {
 
   return (
     <Screen {...header}>
+      {notice ? (
+        <InfoBanner
+          icon={RotateCw}
+          closeLabel={t('today.notice.close')}
+          onClose={() => {
+            closeTargetNotice(localDb, notice.weekStart);
+          }}
+        >
+          <Text variant="label" weight={500}>
+            {t(`today.notice.${notice.reason}`, {
+              target: formatKcal(notice.targetKcal),
+              change: formatSigned(notice.changeKcal),
+            })}
+          </Text>
+        </InfoBanner>
+      ) : null}
       <HeroCard style={styles.hero}>
         <View style={styles.heroTop}>
           <View style={styles.heroTexts}>

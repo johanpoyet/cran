@@ -31,7 +31,7 @@ Option 1. Les options 2 et 3 apportent une résolution plus fine pour des confli
 
 - **File par référence** : la spec prévoyait une file `pending_changes` avec l'opération et les données. La file ne garde que la table, l'identifiant de la ligne et une version ; l'envoi relit la ligne à jour. On n'envoie ainsi jamais une version intermédiaire, et une ligne modifiée pendant l'envoi reste dans la file (sa version a avancé).
 - **File remplie par des triggers SQLite** sur les 12 tables envoyées, plutôt que par chaque écran : aucun chemin de code ne peut l'oublier. Une ligne reçue par le pull est écrite sans repasser par la file (drapeau `applying_pull` dans `local_meta`).
-- **Cibles hebdomadaires en lecture seule** : `weekly_targets` est calculée et écrite par le serveur ; le téléphone la reçoit par le pull mais ne peut pas l'envoyer (`read_only`).
+- **Cibles hebdomadaires en lecture seule** : `weekly_targets` est calculée et écrite par le serveur ; le téléphone la reçoit par le pull mais ne peut pas l'envoyer (`read_only`). Remplacé en S7-5 par l'[ADR 0009](0009-cible-de-la-semaine-calculee-sur-le-telephone.md).
 - **Déclenchement** : à l'ouverture, au retour au premier plan, au retour du réseau et toutes les 5 minutes, comme prévu, plus 3 secondes après une modification sur le téléphone, pour qu'un second appareil voie vite une saisie.
 - **Catalogue global hors synchro** : les aliments CIQUAL et Open Food Facts ne passent ni par le push ni par le pull. Après chaque synchro, l'app copie par `GET /v1/foods/:id` ceux qu'utilisent ses saisies, favoris, recettes et modèles de repas (100 au plus par synchro).
 
@@ -58,4 +58,4 @@ Option 1. Les options 2 et 3 apportent une résolution plus fine pour des confli
 - Toute nouvelle table synchronisée doit avoir les colonnes de synchro (`syncColumns()`), son trigger `server_seq` côté Postgres (un test le vérifie), son trigger `pending_changes` côté SQLite, son schéma dans `syncRowSchemas` et sa place dans `SYNC_TABLES` après ses parents.
 - Toute écriture sur le téléphone doit avancer `updatedAt`, sans quoi le serveur la refuse comme `stale` ou la prend pour une version déjà reçue.
 - Les photos d'évolution (S7-7) ne passent pas par ce protocole : elles restent sur l'appareil.
-- Le recalcul du lundi (S7-5) écrit une ligne `weekly_targets`, que le téléphone ne peut pas envoyer : il devra passer par le serveur (une route dédiée ou un calcul au pull), ou cette table devra devenir modifiable par le client.
+- Le recalcul du lundi (S7-5) se fait sur le téléphone, qui envoie la ligne `weekly_targets` : voir l'[ADR 0009](0009-cible-de-la-semaine-calculee-sur-le-telephone.md).

@@ -68,7 +68,8 @@ function remove(db: LocalDatabase, table: string, id: string, version: number): 
 /**
  * Updates the queue after a push. Accepted rows leave it, unless changed again during the push.
  * A row refused because the server has newer data leaves it (the pull brings that data); a refusal
- * that may pass later is retried a few times; any other refusal is reported and dropped.
+ * that may pass later is retried a few times, or until the API is updated; any other refusal is
+ * reported and dropped.
  * Returns how many changes left the queue.
  */
 export function settle(
@@ -89,6 +90,8 @@ export function settle(
     for (const { id, reason } of result.rejected) {
       const change = byId.get(id);
       if (!change) continue;
+      // The app is ahead of the API (ADR 0009): kept until the API is updated.
+      if (reason === 'read_only') continue;
       if (RETRIED.includes(reason)) {
         const [entry] = tx
           .update(schema.pendingChanges)

@@ -7,8 +7,13 @@ import { addWater } from './journal/water';
 import { requestSync } from './sync/scheduler';
 import { useSyncState } from './sync/store';
 import { setSession, signedIn } from './test/fake-auth-client';
+import { closeTargetNotice, readTargetNotice } from './weight/target-notice';
 
 jest.mock('./auth/client', () => jest.requireActual<object>('./test/fake-auth-client'));
+jest.mock('./weight/target-notice', () => ({
+  readTargetNotice: jest.fn(() => null),
+  closeTargetNotice: jest.fn(),
+}));
 jest.mock('./journal/today', () => ({ readToday: jest.fn() }));
 jest.mock('./journal/water', () => ({ addWater: jest.fn() }));
 jest.mock('./sync/scheduler', () => ({ requestSync: jest.fn(() => Promise.resolve()) }));
@@ -157,5 +162,32 @@ describe('Ta journée', () => {
     expect(
       screen.getByText(/Ta cible s’affichera dès que Cran aura pu joindre le serveur/),
     ).toBeOnTheScreen();
+  });
+});
+
+describe('Cible de la semaine (S7-5)', () => {
+  const notice = { weekStart: '2026-10-26', targetKcal: 2950, changeKcal: 50 };
+
+  it.each([
+    ['too_slow', /^Cible ajustée à 2 950 kcal \(\+50\) : tu prends un peu moins vite que prévu/],
+    ['too_fast', /tu prends un peu plus vite que prévu/],
+    ['measured', /elle suit ce que tu dépenses vraiment/],
+  ] as const)('explains the change (%s)', async (reason, message) => {
+    jest.mocked(readTargetNotice).mockReturnValue({ ...notice, reason });
+    await renderToday(mockup);
+    expect(screen.getByText(message)).toBeOnTheScreen();
+  });
+
+  it('is closed with its cross', async () => {
+    jest.mocked(readTargetNotice).mockReturnValue({ ...notice, reason: 'too_slow' });
+    await renderToday(mockup);
+    await fireEvent.press(screen.getByRole('button', { name: 'Fermer ce message' }));
+    expect(jest.mocked(closeTargetNotice).mock.lastCall?.[1]).toBe('2026-10-26');
+  });
+
+  it('says nothing without a change', async () => {
+    jest.mocked(readTargetNotice).mockReturnValue(null);
+    await renderToday(mockup);
+    expect(screen.queryByText(/Cible ajustée/)).toBeNull();
   });
 });

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { MEAL_TYPES } from '../calc/meal';
-import { isDateKey } from '../calc/week';
+import { isDateKey, weekStart } from '../calc/week';
 import { FOOD_QUALITY_FLAGS, FOOD_SOURCES } from './food';
 import { WEIGHT_LIMITS_KG } from './onboarding';
 import { profileFields } from './profile';
@@ -16,6 +16,9 @@ export const SYNC_MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 
 const instant = z.iso.datetime();
 const day = z.string().refine(isDateKey, 'Expected a date as YYYY-MM-DD');
+const monday = z
+  .string()
+  .refine((key) => isDateKey(key) && weekStart(key) === key, 'Expected a Monday as YYYY-MM-DD');
 const amount = z.number().min(0).max(9999.99);
 const grams = z.number().positive().max(9999.99);
 
@@ -41,12 +44,12 @@ export const syncRowSchemas = {
   }),
   weekly_targets: z.strictObject({
     ...owned,
-    weekStart: day,
-    maintenanceKcal: z.number().int(),
-    targetKcal: z.number().int(),
-    proteinG: z.number().int(),
-    carbsG: z.number().int(),
-    fatG: z.number().int(),
+    weekStart: monday,
+    maintenanceKcal: z.number().int().min(0).max(20_000),
+    targetKcal: z.number().int().min(0).max(20_000),
+    proteinG: z.number().int().min(0).max(5000),
+    carbsG: z.number().int().min(0).max(5000),
+    fatG: z.number().int().min(0).max(5000),
     method: z.enum(['formula', 'adaptive']),
     status: z.enum(['on_track', 'too_fast', 'too_slow', 'insufficient_data']),
   }),
@@ -163,9 +166,6 @@ export const SYNC_TABLES = [
   'measurements',
 ] as const satisfies readonly SyncTable[];
 
-/** Written by the server only (the weekly target is computed there): never accepted in a push. */
-export const PULL_ONLY_TABLES: readonly SyncTable[] = ['weekly_targets'];
-
 export function isSyncTable(table: string): table is SyncTable {
   return Object.hasOwn(syncRowSchemas, table);
 }
@@ -180,8 +180,9 @@ export const syncPushSchema = z.strictObject({
 export type SyncPush = z.infer<typeof syncPushSchema>;
 
 export const SYNC_REJECT_REASONS = [
-  /** Not a synchronised table, or one the server alone writes. */
+  /** Not a synchronised table. */
   'unknown_table',
+  /** Weekly targets, on an API older than S7-5 (ADR 0009). */
   'read_only',
   /** The row does not match the schema of its table. */
   'invalid',
