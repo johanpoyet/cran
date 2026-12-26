@@ -10,16 +10,23 @@ import {
 } from '@cran/shared';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
-import { X } from 'lucide-react-native';
 import { type ReactNode, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useSessionUserId } from '../auth';
 import { localDb, useLocalQuery } from '../db';
 import { Sentry } from '../lib/sentry';
-import { colors, radius, space, touch } from '../theme/tokens';
-import { EmptyState, LinkButton, PrimaryButton, Stepper, Text, TextField } from '../ui';
+import { space } from '../theme/tokens';
+import {
+  EmptyState,
+  LinkButton,
+  PrimaryButton,
+  SheetHeader,
+  Stepper,
+  Text,
+  TextField,
+} from '../ui';
 import {
   addWeighIn,
   dayLabel,
@@ -53,21 +60,13 @@ export default function WeighInSheet() {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
-      <View style={styles.header}>
-        <Text variant="title" accessibilityRole="header" style={styles.title}>
-          {t(id ? 'weighIn.editTitle' : 'weighIn.title')}
-        </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('weighIn.close')}
-          onPress={() => {
-            router.back();
-          }}
-          style={styles.close}
-        >
-          <X size={22} color={colors.text} />
-        </Pressable>
-      </View>
+      <SheetHeader
+        title={t(id ? 'weighIn.editTitle' : 'weighIn.title')}
+        closeLabel={t('weighIn.close')}
+        onClose={() => {
+          router.back();
+        }}
+      />
       {id && !weighIn ? (
         <EmptyState message={t('weighIn.missing')} />
       ) : (
@@ -236,16 +235,6 @@ const styles = StyleSheet.create({
     paddingTop: space[24],
     paddingBottom: space.screen,
     gap: space[20],
-  },
-  header: { flexDirection: 'row', alignItems: 'center', gap: space[12] },
-  title: { flex: 1 },
-  close: {
-    width: touch.minSize + space[8],
-    height: touch.minSize + space[8],
-    borderRadius: radius.pill,
-    backgroundColor: colors.bg,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   day: { gap: space[8] },
 });

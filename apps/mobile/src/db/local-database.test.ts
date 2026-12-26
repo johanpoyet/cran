@@ -1,5 +1,6 @@
 import { eq, sql } from 'drizzle-orm';
 
+import { deleteAllPhotoFiles } from '../body/photo-files';
 import { createLocalDatabase, createRawDatabase } from '../test/local-database';
 import { claimLocalData, clearLocalData } from './local-data';
 import { migrateLocalDatabase } from './migrate';
@@ -218,6 +219,7 @@ describe('clearLocalData', () => {
     clearLocalData(db);
 
     expect(Object.values(rowCounts(db)).every((count) => count === 0)).toBe(true);
+    expect(deleteAllPhotoFiles).toHaveBeenCalled();
   });
 });
 

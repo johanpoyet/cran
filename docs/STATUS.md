@@ -2,15 +2,15 @@
 
 ## Sprint en cours : S7 — Poids et objectif adaptatif
 
-| Story                               | État     | PR                  |
-| ----------------------------------- | -------- | ------------------- |
-| S7-1 Pesées                         | terminée | #47                 |
-| S7-2 Apple Santé / Health Connect   | terminée | #48                 |
-| S7-3 Calculs                        | terminée | #49                 |
-| S7-4 Écran Poids                    | terminée | #50                 |
-| S7-5 Recalcul du lundi              | terminée | #51                 |
-| S7-6 Journal                        | en revue | `feat/S7-6-journal` |
-| S7-7 Mensurations et photos locales | à faire  |                     |
+| Story                               | État     | PR                              |
+| ----------------------------------- | -------- | ------------------------------- |
+| S7-1 Pesées                         | terminée | #47                             |
+| S7-2 Apple Santé / Health Connect   | terminée | #48                             |
+| S7-3 Calculs                        | terminée | #49                             |
+| S7-4 Écran Poids                    | terminée | #50                             |
+| S7-5 Recalcul du lundi              | terminée | #51                             |
+| S7-6 Journal                        | terminée | #52                             |
+| S7-7 Mensurations et photos locales | en revue | `feat/S7-7-measurements-photos` |
 
 ## Sprints terminés
 
@@ -372,6 +372,16 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - le jour en cours ne compte pas dans le bilan ; les moyennes ne portent que sur les jours avec une saisie ; un jour vide compte comme hors cible ; les jours d'avant la première saisie ne comptent pas ;
   - poids : rythme par semaine en vue semaine, gain du mois en vue mois ;
   - la fiche d'un jour permet de modifier ou supprimer un aliment, pas d'en ajouter : la feuille d'ajout n'enregistre que sur le jour même. Ajouter un oubli sur un jour passé serait une story à part.
+- **2026-12-26 · S7-6 vérifiée sur iPhone** : checklist validée par Johan, PR #52 mergée.
+- **2026-12-26 · Mensurations et photos (S7-7)** : photos prises avec l'appareil photo seulement, avec retardateur, et incluses dans la sauvegarde iPhone : décisions de Johan.
+  - le texte de la maquette « Stockées uniquement sur ton téléphone » devient « Jamais envoyées à Cran », puisque la sauvegarde iCloud peut les contenir ;
+  - la déconnexion supprime les photos comme le reste des données ; elle prévient d'abord, car elles n'existent nulle part ailleurs ;
+  - `local_uri` contient un chemin relatif : iOS peut déplacer le dossier de l'app à une mise à jour ;
+  - suppression d'une photo définitive (ligne et fichier), sans suppression logique : rien n'est synchronisé ;
+  - poids sous une photo : la pesée la plus proche, à 7 jours près au plus, sinon la date seule ;
+  - évolution : dernière valeur moins la première ; une mesure commencée plus tard que les autres affiche sa propre date ;
+  - ajouts sans maquette : historique des mesures (pour corriger ou supprimer), écran de prise de vue, photo en grand, comparaison avec choix des deux dates ;
+  - le texte d'autorisation de l'appareil photo mentionne désormais les photos d'évolution : visible au prochain build iOS seulement.
 
 ## Rétros
 

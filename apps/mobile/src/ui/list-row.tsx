@@ -7,6 +7,8 @@ import { Text } from './text';
 
 export interface ListRowProps {
   title: string;
+  /** Small line under the title ("Dernière mesure il y a 12 jours"). */
+  subtitle?: string;
   /** Element before the title, usually an IconTile. */
   leading?: ReactNode;
   /** Draws a separator above the row (every row of a card but the first). */
@@ -20,6 +22,7 @@ export interface ListRowProps {
 
 export function ListRow({
   title,
+  subtitle,
   leading,
   separator = false,
   onPress,
@@ -30,9 +33,16 @@ export function ListRow({
   const content = (
     <>
       {leading}
-      <Text variant="body" style={styles.title}>
-        {title}
-      </Text>
+      <View style={styles.title}>
+        <Text variant="body" {...(subtitle ? { weight: 700 } : {})}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text variant="caption" color="textMuted">
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
       {value ? (
         <Text variant="body" weight={800}>
           {value}
@@ -44,7 +54,7 @@ export function ListRow({
   return onPress ? (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={value ? `${title}, ${value}` : title}
+      accessibilityLabel={[title, subtitle, value].filter(Boolean).join(', ')}
       {...(accessibilityHint ? { accessibilityHint } : {})}
       onPress={onPress}
       style={({ pressed }) => [...style, pressed && styles.pressed]}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  formatCm,
   formatDecimal,
   formatGrams,
   formatInteger,
@@ -35,6 +36,13 @@ describe('formatKcal', () => {
 describe('formatGrams', () => {
   it('formats grams as an integer', () => {
     expect(plain(formatGrams(381.4))).toBe('381 g');
+  });
+});
+
+describe('formatCm', () => {
+  it('uses a decimal comma, only when needed', () => {
+    expect(plain(formatCm(36.5))).toBe('36,5 cm');
+    expect(plain(formatCm(98))).toBe('98 cm');
   });
 });
 

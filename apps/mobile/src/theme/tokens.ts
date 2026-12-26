@@ -50,6 +50,8 @@ export const colors = {
   onScanMuted: '#D5D8E0',
   /** Round buttons over the camera (close, torch). */
   scanControl: 'rgba(255, 255, 255, 0.16)',
+  /** Place of a photo not taken yet. */
+  photoEmpty: '#E1E4EC',
 } as const;
 
 export type ColorToken = keyof typeof colors;
@@ -88,6 +90,8 @@ export type FontWeight = keyof typeof fontFamily;
 
 // Measured on the @2x mockups (390 × 844 pt).
 export const typography = {
+  /** Countdown of the self-timer, read from across the room. */
+  countdown: { fontSize: 160, lineHeight: 180, weight: 800 },
   display: { fontSize: 44, lineHeight: 50, weight: 800 },
   title: { fontSize: 28, lineHeight: 34, weight: 800 },
   heading: { fontSize: 20, lineHeight: 26, weight: 700 },
@@ -130,6 +134,8 @@ export const control = {
   recipeTile: 64,
   /** Narrowest meal template card of the add sheet. */
   templateCard: 160,
+  /** Shutter of the progress photo camera. */
+  shutter: { size: 76, ring: 5 },
   /** Aiming frame of the scan screen, with its corners. */
   scanFrame: { width: 280, height: 170, corner: 40, stroke: 4 },
 } as const;
@@ -152,6 +158,13 @@ export const chart = {
 
 export const dayBars = {
   height: 124,
+} as const;
+
+export const photo = {
+  /** Width over height of the photos, as taken. */
+  ratio: 3 / 4,
+  /** Narrower in the comparison: the body, in the middle, is shown larger. */
+  compareRatio: 1 / 2,
 } as const;
 
 export const tabBar = {

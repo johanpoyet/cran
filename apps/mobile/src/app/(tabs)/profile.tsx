@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
 import { signOut } from '../../auth';
+import { countPhotos } from '../../body';
 import { localDb } from '../../db';
 import { pendingCount, requestSync } from '../../sync';
 import { Card, EmptyState, ListRow, PrimaryButton, Screen } from '../../ui';
@@ -34,14 +35,20 @@ export default function ProfileScreen() {
             // Last chance to send the changes of the phone: signing out deletes them.
             await requestSync();
             const pending = pendingCount(localDb);
-            if (pending === 0) {
+            const photos = countPhotos(localDb);
+            if (pending === 0 && photos === 0) {
               await signOut();
               return;
             }
             setSigningOut(false);
             Alert.alert(
-              t('auth.signOutPendingTitle'),
-              t('auth.signOutPending', { count: pending }),
+              t(pending > 0 ? 'auth.signOutPendingTitle' : 'auth.signOutPhotosTitle'),
+              [
+                pending > 0 ? t('auth.signOutPending', { count: pending }) : null,
+                photos > 0 ? t('auth.signOutPhotos', { count: photos }) : null,
+              ]
+                .filter((line) => line !== null)
+                .join('\n\n'),
               [
                 { text: t('auth.signOutCancel'), style: 'cancel' },
                 {

@@ -7,8 +7,11 @@ export interface SegmentedProps<T extends string> {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
-  /** "onAccent": on the accent hero card. "dark": white track next to a screen title. */
-  tone?: 'default' | 'onAccent' | 'dark';
+  /**
+   * "onAccent": on the accent hero card. "dark": white track next to a screen title.
+   * "darkOnCard": the same on a grey track, next to the title of a white card.
+   */
+  tone?: 'default' | 'onAccent' | 'dark' | 'darkOnCard';
 }
 
 // Two or three exclusive tabs on a grey track ("Récents" / "Favoris").
@@ -86,6 +89,13 @@ const TONES = {
   },
   dark: {
     track: styles.surface,
+    segment: styles.hugging,
+    selectedSegment: styles.selectedDark,
+    selectedColor: 'onAccent',
+    color: 'textMuted',
+  },
+  darkOnCard: {
+    track: null,
     segment: styles.hugging,
     selectedSegment: styles.selectedDark,
     selectedColor: 'onAccent',
