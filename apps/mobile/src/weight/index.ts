@@ -1,5 +1,7 @@
 export { AdaptiveCard } from './adaptive-card';
-export { dayLabel } from './labels';
+export { dayDate, dayLabel } from './labels';
+export { recentWeighIns } from './recent';
+export { readWeekTarget } from './target';
 export { closeTargetNotice, readTargetNotice } from './target-notice';
 export { TrendCard } from './trend-card';
 export { useWeekTarget } from './use-week-target';

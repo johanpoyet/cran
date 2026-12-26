@@ -34,7 +34,8 @@ export default function MealSheet() {
   const params = useLocalSearchParams<{ type: string; date?: string }>();
   const userId = useSessionUserId() ?? '';
   const mealType = isMealType(params.type) ? params.type : 'breakfast';
-  const date = params.date ?? localDateKey(new Date());
+  const today = localDateKey(new Date());
+  const date = params.date ?? today;
   const entries = useLocalQuery(
     useCallback(() => readMealEntries(localDb, userId, date, mealType), [userId, date, mealType]),
   );
@@ -146,13 +147,16 @@ export default function MealSheet() {
           })}
         </Card>
       )}
-      <PrimaryButton
-        label={t('meal.add')}
-        variant="outline"
-        onPress={() => {
-          router.push({ pathname: '/add', params: { meal: mealType } });
-        }}
-      />
+      {/* The add sheet logs on today only. */}
+      {date === today ? (
+        <PrimaryButton
+          label={t('meal.add')}
+          variant="outline"
+          onPress={() => {
+            router.push({ pathname: '/add', params: { meal: mealType } });
+          }}
+        />
+      ) : null}
       {savable ? (
         <LinkButton
           label={t('meal.template.action')}

@@ -9,6 +9,8 @@ export const colors = {
   border: '#E3E5EC',
   accent: '#3554F5',
   accentSoft: '#EEF1FF',
+  /** Bars of the days out of the target. */
+  accentMuted: '#C9D1FF',
   onAccent: '#FFFFFF',
   protein: '#E8701A',
   proteinSoft: '#FFF1E6',
@@ -16,6 +18,8 @@ export const colors = {
   carbsSoft: '#E6F6F2',
   fat: '#9B6BE0',
   fatSoft: '#F2ECFC',
+  /** Text on fatSoft ("Au-dessus"): 4.5:1. */
+  fatText: '#6B3FB5',
   water: '#3FA9F5',
   /** Background of the + of the "Eau" card. */
   waterSoft: '#E8F5FE',
@@ -144,6 +148,10 @@ export const chart = {
   rawStroke: 1.5,
   dotRadius: 2.5,
   trendStroke: 3.5,
+} as const;
+
+export const dayBars = {
+  height: 124,
 } as const;
 
 export const tabBar = {

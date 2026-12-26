@@ -30,7 +30,7 @@ initSentry();
 
 const HOME = { signedOut: '/sign-in', onboarding: '/rate', ready: '/' } as const;
 
-/** Bottom sheets: add, meal, entry, recipe ingredient. */
+/** Bottom sheets: add, day, meal, entry, recipe ingredient. */
 const SHEET = {
   presentation: 'formSheet' as const,
   sheetAllowedDetents: [0.9],
@@ -91,6 +91,7 @@ function RootLayout() {
           <Stack.Protected guard={authStatus === 'ready'} redirectTo={home}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="add" options={SHEET} />
+            <Stack.Screen name="day/[date]" options={SHEET} />
             <Stack.Screen name="meal/[type]" options={SHEET} />
             <Stack.Screen name="entry/[id]" options={SHEET} />
             <Stack.Screen name="food/[id]" options={SHEET} />

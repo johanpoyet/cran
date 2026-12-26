@@ -4,6 +4,7 @@ export * from './day-target';
 export * from './energy';
 export * from './food-coherence';
 export * from './initial-target';
+export * from './journal';
 export * from './macros';
 export * from './meal';
 export * from './nutrition';

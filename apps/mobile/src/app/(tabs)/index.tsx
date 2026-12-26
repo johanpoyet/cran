@@ -17,9 +17,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { useSessionUserId } from '../../auth';
 import { localDb, useLocalQuery } from '../../db';
-import { addWater, type MealType, readToday } from '../../journal';
+import { addWater, EMPTY_MEAL, MEAL_COLORS, readToday } from '../../journal';
 import { requestSync, useSyncState } from '../../sync';
-import { type ColorToken, space } from '../../theme/tokens';
+import { space } from '../../theme/tokens';
 import {
   Badge,
   Chip,
@@ -36,14 +36,6 @@ import {
   WaterCard,
 } from '../../ui';
 import { closeTargetNotice, readTargetNotice } from '../../weight';
-
-const MEAL_COLORS: Record<MealType, { color: ColorToken; background: ColorToken }> = {
-  breakfast: { color: 'protein', background: 'proteinSoft' },
-  lunch: { color: 'carbs', background: 'carbsSoft' },
-  snack: { color: 'fat', background: 'fatSoft' },
-  dinner: { color: 'accent', background: 'accentSoft' },
-};
-const EMPTY_MEAL = { color: 'textMuted', background: 'bg' } as const;
 
 const MACROS = [
   { key: 'protein', eaten: 'proteinG', color: 'protein' },
