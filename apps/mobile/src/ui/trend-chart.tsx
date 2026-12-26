@@ -6,6 +6,8 @@ import { chart, colors } from '../theme/tokens';
 
 /** Smallest range drawn, so that 100 g of water does not look like a peak. */
 const MIN_RANGE = 1;
+/** Above, the dots of the weigh-ins would touch each other. */
+const MAX_DOTS = 31;
 
 export interface TrendChartProps {
   /** One value a day, null without a weigh-in; same length as `trend`. */
@@ -82,6 +84,11 @@ export function TrendChart({ raw, trend, accessibilityLabel }: TrendChartProps) 
       {width > 0 ? (
         <Svg width={width} height={chart.height}>
           <Line points={points.raw} color={colors.onAccentLine} stroke={chart.rawStroke} />
+          {points.raw.length <= MAX_DOTS
+            ? points.raw.map(({ x, y }) => (
+                <Circle key={x} cx={x} cy={y} r={chart.dotRadius} fill={colors.onAccentLine} />
+              ))
+            : null}
           <Line points={points.trend} color={colors.onAccent} stroke={chart.trendStroke} />
         </Svg>
       ) : null}

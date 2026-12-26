@@ -119,6 +119,37 @@ describe('estimateMaintenance', () => {
   });
 });
 
+describe('estimateMaintenance, weighed once a week', () => {
+  // Sundays from 15 November to 20 December.
+  const weekly = (count: number, perDay: number) =>
+    Array.from({ length: count }, (_, index) =>
+      weighed(addDays(lastDay, -7 * index), 1, 69 - 7 * index * perDay, 0),
+    ).flat();
+
+  it('takes the slope of the weigh-ins over their weeks', () => {
+    const estimate = estimateMaintenance(eaten(36, 2900, '2026-11-15'), weekly(6, 0.04), lastDay);
+    expect(estimate?.maintenanceKcal).toBeCloseTo(2592, 6);
+    expect(estimate?.trendKg).toBeCloseTo(69, 10);
+  });
+
+  it('looks at 6 weeks at most', () => {
+    const days = [...eaten(36, 2900, '2026-11-15'), ...eaten(30, 9000, '2026-10-16')];
+    const weighIns = [...weekly(6, 0), ...weighed('2026-11-08', 1, 60, 0)];
+    expect(estimateMaintenance(days, weighIns, lastDay)?.maintenanceKcal).toBeCloseTo(2900, 6);
+  });
+
+  it('needs 5 weigh-ins and two days out of three complete', () => {
+    const days = eaten(36, 2900, '2026-11-15');
+    expect(estimateMaintenance(days, weekly(4, 0), lastDay)).toBeNull();
+    expect(estimateMaintenance(days, weekly(5, 0), lastDay)).not.toBeNull();
+    // 29 days from the first of the 5 weigh-ins: 20 complete ones.
+    expect(estimateMaintenance(eaten(19, 2900, '2026-11-22'), weekly(5, 0), lastDay)).toBeNull();
+    expect(
+      estimateMaintenance(eaten(20, 2900, '2026-11-22'), weekly(5, 0), lastDay),
+    ).not.toBeNull();
+  });
+});
+
 describe('smoothMaintenance', () => {
   it.each([
     [2650, 2592, 2620], // halfway: 2 621
@@ -188,8 +219,8 @@ describe('adaptiveTarget', () => {
   });
 
   it('keeps it when the recent rate is unknown', () => {
-    // Weighed at the start of the window only, then once at the end.
-    const weighIns = [...weighed('2026-11-24', 14, 68, 0), ...weighed(lastDay, 1, 68, 0)];
+    // Weighed over 8 days, then once at the end: less than 4 weeks.
+    const weighIns = [...weighed('2026-12-01', 8, 68, 0), ...weighed(lastDay, 1, 68, 0)];
     expect(estimateMaintenance(input.days, weighIns, lastDay)).not.toBeNull();
     expect(adaptiveTarget({ ...input, weighIns })).toEqual({
       ...previous,

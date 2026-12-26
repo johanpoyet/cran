@@ -39,3 +39,10 @@ export function formatMonth(date: Date): string {
   const label = monthFormat.format(date);
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
+
+const monthYearFormat = new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' });
+
+/** "déc. 2025" */
+export function formatMonthYear(date: Date): string {
+  return monthYearFormat.format(date);
+}

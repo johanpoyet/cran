@@ -65,6 +65,10 @@ jest.mock('./recipes/log', () => ({
 jest.mock('./health/use-health-import', () => ({ useHealthImport: jest.fn() }));
 jest.mock('./health/import', () => ({ healthImportEnabled: jest.fn(() => false) }));
 jest.mock('./weight/weigh-ins', () => ({ readWeighIns: jest.fn(() => []) }));
+jest.mock('./weight/period', () => ({
+  ...jest.requireActual<object>('./weight/period'),
+  readPeriod: jest.fn(() => 'quarter'),
+}));
 jest.mock('./weight/target', () => ({ readWeekTarget: jest.fn(() => null) }));
 jest.mock('./journal/today', () => ({
   readToday: jest.fn(() => ({ target: null, eaten: {}, meals: [] })),

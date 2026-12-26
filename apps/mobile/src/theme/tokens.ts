@@ -142,6 +142,7 @@ export const ruler = {
 export const chart = {
   height: 120,
   rawStroke: 1.5,
+  dotRadius: 2.5,
   trendStroke: 3.5,
 } as const;
 

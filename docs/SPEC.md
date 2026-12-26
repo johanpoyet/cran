@@ -240,6 +240,8 @@ Exemples : 0,5 kg/mois → +130 kcal ; 1 kg/mois → +250 kcal ; 1,5 kg/mois →
 
 **Rythme réel** : pente d'une régression linéaire sur le poids de tendance des 14 derniers jours, exprimée en kg/semaine.
 
+**Pesées espacées** (environ une par semaine) : quand ces règles manquent de pesées, une régression sur 6 semaines prend le relais, à partir de 5 pesées sur 4 semaines. Voir l'[ADR 0008](adr/0008-tendance-avec-une-pesee-par-semaine.md).
+
 **Maintien adaptatif** (recalculé chaque lundi, écrit dans `weekly_targets`) :
 
 1. Fenêtre de 21 jours. Conditions : au moins 14 jours avec une saisie complète (jour marqué complet, ou au moins 3 repas saisis) et au moins 8 pesées. Sinon : `status = insufficient_data`, on garde la cible précédente.
@@ -502,7 +504,7 @@ Dix sprints d'une semaine mènent à la soumission sur l'App Store ; dès le spr
 - **S7-1 Pesées** : saisie manuelle, liste, modification, suppression.
 - **S7-2 Apple Santé / Health Connect** : autorisation, import du poids (dédoublonnage par `external_id`), import au lancement.
 - **S7-3 Calculs** : tendance 7 jours, rythme réel, maintien adaptatif avec les tests de la section 6 (dont données insuffisantes).
-- **S7-4 Écran Poids** : carte tendance + courbe 14 jours, bloc objectif adaptatif, progression du mois.
+- **S7-4 Écran Poids** : carte tendance + courbe (1 mois, 3 mois ou 1 an), bloc objectif adaptatif, progression du mois.
 - **S7-5 Recalcul du lundi** : à la première ouverture de la semaine, nouvelle ligne `weekly_targets` et message explicatif (« Cible ajustée à 2 950 kcal : tu prends un peu moins vite que prévu »).
   - Accepté si la cible ne bouge jamais de plus de 150 kcal d'une semaine à l'autre.
 - **S7-6 Journal** : vue semaine (barres vs cible, bilan) et vue mois.

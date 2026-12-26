@@ -44,22 +44,28 @@
     "more": "Voir plus de pesées",
     "trend": {
       "title": "Tendance (moyenne 7 j)",
+      "line": "Tendance (6 semaines)",
       "last": "Dernière pesée · {{day}}",
       "rate": "{{rate}} kg / semaine",
       "rateGoal": "{{rate}} kg / semaine · objectif {{goal}}",
-      "rateMissing": "Ton rythme s’affichera après une dizaine de jours de pesées.",
-      "curveMissing": "Ta courbe apparaîtra dès 2 jours de pesée sur les 14 derniers.",
+      "rateMissing": "Une pesée par semaine suffit : ton rythme s’affichera au bout de 4 semaines.",
+      "curveMissing": "Ta courbe apparaîtra dès 2 jours de pesée sur cette période.",
       "on_track": "Dans le rythme",
       "too_fast": "Trop vite",
       "too_slow": "Trop lent",
       "legend": "Fin : brut · Épais : tendance",
-      "chartLabel": "Courbe des 14 derniers jours, tendance de {{from}} à {{to}}",
-      "chartLabelRaw": "Courbe des pesées des 14 derniers jours"
+      "chartLabel": "Courbe sur {{period}}, tendance de {{from}} à {{to}}",
+      "chartLabelRaw": "Courbe des pesées sur {{period}}",
+      "period": {
+        "month": "1 mois",
+        "quarter": "3 mois",
+        "year": "1 an"
+      }
     },
     "adaptive": {
       "title": "Objectif adaptatif",
       "maintenance": "Maintien estimé",
-      "measured": "sur tes 21 derniers jours",
+      "measured": "selon tes dernières semaines",
       "formula": "selon ton profil",
       "target": "Cible conseillée",
       "first": "ta première cible",

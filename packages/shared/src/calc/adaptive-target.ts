@@ -3,7 +3,7 @@ import { DAYS_PER_MONTH, KCAL_PER_KG } from './constants';
 import { dailySurplusKcal } from './energy';
 import { macrosForTarget } from './macros';
 import { roundToTen } from './rounding';
-import { dailyWeighIns, trendOn, weeklyRateKg, type WeighInPoint } from './trend';
+import { dailyWeighIns, trendOn, weeklyRateKg, type WeighInPoint, weightLine } from './trend';
 import type { GoalRateKgPerMonth, Macros } from './types';
 import { addDays, daysBetween } from './week';
 
@@ -58,11 +58,8 @@ export interface MaintenanceEstimate {
   trendKg: number;
 }
 
-/**
- * Maintenance measured over the 21 days ending on `lastDay`, null without enough data: 14 complete
- * days and 8 weigh-ins. Days not fully logged are left out of the mean intake.
- */
-export function estimateMaintenance(
+/** Over 21 days: 14 complete days and 8 weigh-ins. */
+function frequentEstimate(
   days: readonly IntakeDay[],
   weighIns: readonly WeighInPoint[],
   lastDay: string,
@@ -91,6 +88,42 @@ export function estimateMaintenance(
   const meanIntake = complete.reduce((sum, { kcal }) => sum + kcal, 0) / complete.length;
   const storedKcal = ((end.weightKg - start.weightKg) * KCAL_PER_KG) / elapsed;
   return { maintenanceKcal: meanIntake - storedKcal, trendKg: end.weightKg };
+}
+
+/**
+ * Weighed about once a week: slope of the line through up to 6 weeks of weigh-ins, with the same
+ * share of complete days since the first of them (docs/adr/0008).
+ */
+function sparseEstimate(
+  days: readonly IntakeDay[],
+  weighIns: readonly WeighInPoint[],
+  lastDay: string,
+): MaintenanceEstimate | null {
+  const line = weightLine(weighIns, lastDay);
+  if (!line) return null;
+  const complete = days.filter(
+    (day) => day.date >= line.firstDate && day.date <= lastDay && isCompleteDay(day),
+  );
+  const { minCompleteDays, windowDays } = ADAPTIVE_RULES;
+  const windowLength = daysBetween(line.firstDate, lastDay) + 1;
+  if (complete.length * windowDays < windowLength * minCompleteDays) return null;
+  const meanIntake = complete.reduce((sum, { kcal }) => sum + kcal, 0) / complete.length;
+  return {
+    maintenanceKcal: meanIntake - line.kgPerDay * KCAL_PER_KG,
+    trendKg: line.weightOn(line.lastDate),
+  };
+}
+
+/**
+ * Maintenance measured up to `lastDay`: over 21 days when weighed often enough, else over up to 6
+ * weeks. Null without enough data. Days not fully logged are left out of the mean intake.
+ */
+export function estimateMaintenance(
+  days: readonly IntakeDay[],
+  weighIns: readonly WeighInPoint[],
+  lastDay: string,
+): MaintenanceEstimate | null {
+  return frequentEstimate(days, weighIns, lastDay) ?? sparseEstimate(days, weighIns, lastDay);
 }
 
 /** Half the previous maintenance, half the estimate, moving by 150 kcal at most, to 10 kcal. */

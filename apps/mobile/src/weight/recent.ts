@@ -1,13 +1,14 @@
-import { addDays } from '@cran/shared';
+import { addDays, SPARSE_RULES } from '@cran/shared';
 
+import { PERIOD_DAYS } from './period';
 import type { WeighIn } from './weigh-ins';
 
-/** Longer than the 14-day curve and the month, each with the 7 days of its first average. */
-const DAYS = 45;
+/** The longest curve, and the 6 weeks its first trend is drawn from. */
+const DAYS = PERIOD_DAYS.year + SPARSE_RULES.windowDays;
 
 /**
- * Weigh-ins the trend needs, out of years of them: the last 45 days, or the last day weighed when
- * it is older. Expects the latest first, as `readWeighIns` gives them.
+ * Weigh-ins the trend needs, out of years of them: those of the longest curve, or of the
+ * last day weighed when it is older. Expects the latest first, as `readWeighIns` gives them.
  */
 export function recentWeighIns(weighIns: readonly WeighIn[], today: string): WeighIn[] {
   const since = addDays(today, -DAYS);

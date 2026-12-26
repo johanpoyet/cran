@@ -1,6 +1,7 @@
 import type { LocalDatabase } from '../db/types';
 import { createLocalDatabase } from '../test/local-database';
 import { insertProfile, insertWeekTarget } from '../test/targets';
+import { readPeriod, savePeriod } from './period';
 import { recentWeighIns } from './recent';
 import { readWeekTarget } from './target';
 import type { WeighIn } from './weigh-ins';
@@ -54,15 +55,24 @@ describe('readWeekTarget (S7-4)', () => {
   });
 });
 
+describe('period of the curve', () => {
+  it('is 3 months until another one is chosen', () => {
+    expect(readPeriod(db)).toBe('quarter');
+    savePeriod(db, 'year');
+    savePeriod(db, 'month');
+    expect(readPeriod(db)).toBe('month');
+  });
+});
+
 describe('recentWeighIns', () => {
   const on = (...dates: string[]) => dates.map((date) => ({ date }) as WeighIn);
 
-  it('keeps the last 45 days', () => {
-    expect(recentWeighIns(on('2026-12-25', '2026-11-11', '2026-11-10'), today)).toHaveLength(2);
+  it('keeps what the year curve needs', () => {
+    expect(recentWeighIns(on('2026-12-25', '2025-11-14', '2025-11-13'), today)).toHaveLength(2);
   });
 
   it('keeps the last day weighed when it is older', () => {
-    expect(recentWeighIns(on('2026-06-02', '2026-06-02', '2026-06-01'), today)).toHaveLength(2);
+    expect(recentWeighIns(on('2025-06-02', '2025-06-02', '2025-06-01'), today)).toHaveLength(2);
     expect(recentWeighIns([], today)).toEqual([]);
   });
 });

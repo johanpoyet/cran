@@ -350,14 +350,15 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - maintien : l'apport moyen ne compte que les jours complets (3 repas différents saisis) ; l'écart de tendance est divisé par le nombre de jours entre les deux tendances comparées, 14 au moins ; une pesée d'avant une longue pause est ignorée ;
   - la moindre donnée manquante, rythme compris, garde la cible précédente avec `insufficient_data` ;
   - maintien arrondi à 10 kcal, comme à l'onboarding ;
-  - « jour marqué complet » : prévu dans le calcul, mais la spec ne lui donne ni colonne ni écran. À trancher avec Johan avant S7-5 ou S7-6.
+  - « jour marqué complet » : prévu dans le calcul, mais la spec ne lui donne ni colonne ni écran. Johan fait rarement moins de 3 repas : la règle des 3 repas suffit, pas de bouton à ajouter.
 - **2026-12-26 · Écran Poids (S7-4)** :
   - objectif affiché à +0,23 kg / semaine pour +1 kg par mois (formule de la section 6), et non +0,25 comme sur la maquette ;
   - trait épais : la moyenne 7 jours de chaque jour, pas une droite ; l'échelle couvre 1 kg au moins, pour ne pas grossir les variations d'eau ;
-  - courbe remplacée par un message tant qu'il n'y a pas 2 jours à tracer sur les 14 (retour de Johan sur iPhone : un point seul dans une carte vide) ;
+  - courbe sur 1 mois, 3 mois ou 1 an, et calculs possibles avec une pesée par semaine : demande de Johan, [ADR 0008](adr/0008-tendance-avec-une-pesee-par-semaine.md) ; elle commence à la première pesée si l'historique est plus court que la période ;
+  - courbe remplacée par un message tant qu'il n'y a pas 2 jours de pesée sur la période (retour de Johan sur iPhone : un point seul dans une carte vide) ;
   - badge : rythme réel du jour, pas le statut enregistré le lundi ; sans assez de pesées, la carte montre la dernière pesée et ni rythme ni badge ;
   - progression du mois : tendance du jour moins tendance du 1er, ou de la première pesée du mois s'il n'y en a pas eu dans la semaine d'avant ;
-  - maintien noté « selon ton profil » tant qu'il vient de la formule, « sur tes 21 derniers jours » ensuite ;
+  - maintien noté « selon ton profil » tant qu'il vient de la formule, « selon tes dernières semaines » ensuite ;
   - la ligne « Mensurations & photos » de la maquette arrive avec S7-7.
 
 ## Rétros

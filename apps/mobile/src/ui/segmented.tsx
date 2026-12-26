@@ -7,12 +7,20 @@ export interface SegmentedProps<T extends string> {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** "onAccent": on the accent hero card. */
+  tone?: 'default' | 'onAccent';
 }
 
 // Two or three exclusive tabs on a grey track ("Récents" / "Favoris").
-export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
+export function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+  tone = 'default',
+}: SegmentedProps<T>) {
+  const onAccent = tone === 'onAccent';
   return (
-    <View accessibilityRole="tablist" style={styles.track}>
+    <View accessibilityRole="tablist" style={[styles.track, onAccent && styles.onAccent]}>
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -28,7 +36,7 @@ export function Segmented<T extends string>({ options, value, onChange }: Segmen
             <Text
               variant="label"
               weight={selected ? 700 : 600}
-              color={selected ? 'text' : 'textMuted'}
+              color={selected ? 'text' : onAccent ? 'onAccent' : 'textMuted'}
             >
               {option.label}
             </Text>
@@ -46,6 +54,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.bg,
   },
+  onAccent: { backgroundColor: colors.onAccentSoft },
   segment: {
     flex: 1,
     minHeight: touch.minSize - space[8],
