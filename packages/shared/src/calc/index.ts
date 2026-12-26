@@ -10,6 +10,7 @@ export * from './meal';
 export * from './measurements';
 export * from './nutrition';
 export * from './recipe';
+export * from './reminders';
 export * from './rounding';
 export * from './training-days';
 export * from './trend';

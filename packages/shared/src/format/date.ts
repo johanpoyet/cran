@@ -16,6 +16,12 @@ export function formatTime(date: Date): string {
   return `${String(date.getHours())}h${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
+/** Stored time "HH:MM" as said in a sentence: "14h", "8h30". */
+export function formatClock(time: string): string {
+  const [hours = '0', minutes = '00'] = time.split(':');
+  return `${String(Number(hours))}h${minutes === '00' ? '' : minutes}`;
+}
+
 /** Time typed by hand: "7h52", "7:52", "7 h 52" or "7h". Null when it is not a time of day. */
 export function parseTime(text: string): { hours: number; minutes: number } | null {
   const match = /^(\d{1,2})\s*[h:]\s*(\d{2})?$/i.exec(text.trim());
