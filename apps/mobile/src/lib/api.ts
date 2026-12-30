@@ -15,22 +15,21 @@ export class ApiError extends Error {
 interface ApiRequest {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: unknown;
+  accept?: string;
 }
 
 /**
- * Calls a /v1 route with the session cookie and validates the response with its shared schema.
- * Rejects with ApiError for an HTTP error, with a TypeError when the server is unreachable.
+ * Calls a /v1 route with the session cookie, for a response that is not JSON. Rejects with ApiError for an HTTP error, with a TypeError when the server is unreachable.
  */
-export async function apiFetch<T>(
+export async function apiRequest(
   path: string,
-  schema: z.ZodType<T>,
-  { method = 'GET', body }: ApiRequest = {},
-): Promise<T> {
+  { method = 'GET', body, accept = 'application/json' }: ApiRequest = {},
+): Promise<Response> {
   const cookie = await authClient.getCookie();
   const res = await fetch(`${apiUrl}${path}`, {
     method,
     headers: {
-      accept: 'application/json',
+      accept,
       ...(body === undefined ? {} : { 'content-type': 'application/json' }),
       ...(cookie ? { cookie } : {}),
     },
@@ -40,5 +39,15 @@ export async function apiFetch<T>(
     const error = (await res.json().catch(() => null)) as { error?: { code?: string } } | null;
     throw new ApiError(res.status, error?.error?.code);
   }
+  return res;
+}
+
+/** `apiRequest`, with the JSON of the response validated by its shared schema. */
+export async function apiFetch<T>(
+  path: string,
+  schema: z.ZodType<T>,
+  request: ApiRequest = {},
+): Promise<T> {
+  const res = await apiRequest(path, request);
   return schema.parse(await res.json());
 }

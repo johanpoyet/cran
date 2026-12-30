@@ -69,7 +69,7 @@ describe('API documentation', () => {
     expect(res.status).toBe(200);
     expect(doc.openapi).toBe('3.1.0');
     expect(doc.paths).toHaveProperty('/health');
-    expect(Object.keys(doc.paths['/v1/me'] ?? {})).toEqual(['get', 'patch']);
+    expect(Object.keys(doc.paths['/v1/me'] ?? {})).toEqual(['get', 'patch', 'delete']);
     expect(Object.keys(doc.paths['/v1/onboarding'] ?? {})).toEqual(['post']);
     expect(Object.keys(doc.paths['/v1/foods/search'] ?? {})).toEqual(['get']);
     expect(Object.keys(doc.paths['/v1/foods/{id}'] ?? {})).toEqual(['get']);

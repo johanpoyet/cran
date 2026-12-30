@@ -116,6 +116,8 @@ function RootLayout() {
             <Stack.Screen name="weight/measurement" options={SHEET} />
             <Stack.Screen name="weight/body" />
             <Stack.Screen name="weight/compare" />
+            <Stack.Screen name="settings/account" />
+            <Stack.Screen name="settings/delete-account" options={SHEET} />
             <Stack.Screen name="food/new" />
             <Stack.Screen name="recipes/index" />
             <Stack.Screen name="recipes/[id]" />
