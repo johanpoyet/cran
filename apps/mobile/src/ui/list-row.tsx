@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react-native';
+import { ChevronRight, type LucideIcon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -18,6 +18,8 @@ export interface ListRowProps {
   /** Bold value on the right, in place of the chevron ("68,6 kg"). */
   value?: string;
   accessibilityHint?: string;
+  /** Icon on the right in place of the chevron (download). */
+  icon?: LucideIcon;
 }
 
 export function ListRow({
@@ -28,6 +30,7 @@ export function ListRow({
   onPress,
   value,
   accessibilityHint,
+  icon: Icon = ChevronRight,
 }: ListRowProps) {
   const style = [styles.row, separator && styles.separator];
   const content = (
@@ -48,7 +51,7 @@ export function ListRow({
           {value}
         </Text>
       ) : null}
-      {onPress && !value ? <ChevronRight color={colors.textMuted} size={control.iconSize} /> : null}
+      {onPress && !value ? <Icon color={colors.textMuted} size={control.iconSize} /> : null}
     </>
   );
   return onPress ? (

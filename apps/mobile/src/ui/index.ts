@@ -1,3 +1,4 @@
+export { AvatarButton, type AvatarButtonProps } from './avatar-button';
 export { Badge } from './badge';
 export { CameraButton, type CameraButtonProps } from './camera-button';
 export { Card } from './card';

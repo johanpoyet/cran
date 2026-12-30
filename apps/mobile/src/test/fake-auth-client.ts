@@ -3,13 +3,13 @@ import { useSyncExternalStore } from 'react';
 
 interface SessionState {
   data: {
-    user: { id: string; email: string; onboardedAt: Date | null };
+    user: { id: string; email: string; name: string; onboardedAt: Date | null };
     session: { id: string };
   } | null;
   isPending: boolean;
 }
 
-const user = { id: 'user-1', email: 'johan@example.com' };
+const user = { id: 'user-1', email: 'johan@example.com', name: '' };
 
 /** Signed in and onboarded: the app opens on its tabs. */
 export const signedIn: SessionState = {

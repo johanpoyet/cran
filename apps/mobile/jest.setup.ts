@@ -14,6 +14,9 @@ jest.mock('./src/body/photo-files', () => ({
   deleteAllPhotoFiles: jest.fn(),
 }));
 
+// The share sheet and its file are native.
+jest.mock('./src/account/export-file', () => ({ shareCsv: jest.fn(() => Promise.resolve()) }));
+
 // The notifications are native: refused by default.
 jest.mock('./src/reminders/client', () => ({
   reminderPermission: jest.fn(() => Promise.resolve('denied')),

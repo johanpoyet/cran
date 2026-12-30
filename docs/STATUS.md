@@ -2,13 +2,13 @@
 
 ## Sprint en cours : S8 — Rappels, widget, réglages
 
-| Story                                    | État     | PR                |
-| ---------------------------------------- | -------- | ----------------- |
-| S8-1 Rappels locaux                      | fait     | #55               |
-| S8-2 Widget iOS                          | fait     | #56               |
-| S8-3 Écran Objectifs                     | en revue | `feat/S8-3-goals` |
-| S8-4 Export CSV et suppression du compte | à faire  |                   |
-| S8-5 Pages légales                       | à faire  |                   |
+| Story                                    | État     | PR                  |
+| ---------------------------------------- | -------- | ------------------- |
+| S8-1 Rappels locaux                      | fait     | #55                 |
+| S8-2 Widget iOS                          | fait     | #56                 |
+| S8-3 Écran Objectifs                     | fait     | #58                 |
+| S8-4 Export CSV et suppression du compte | en revue | `feat/S8-4-account` |
+| S8-5 Pages légales                       | à faire  |                     |
 
 ## Sprints terminés
 
@@ -419,6 +419,16 @@ Petites décisions prises sans changer le modèle de données, l'API ou l'UX. Le
   - feuilles sans maquette : macros par kg et bonus, avec les grammes calculés en direct ; protéines et lipides ne peuvent pas dépasser la cible ;
   - répartition en pourcentages entiers dont la somme fait 100 ;
   - « Synchronisable avec tes séances Surcharge » n'est pas repris (hors périmètre de la v1) ; la pastille « J » attend l'écran du compte (S8-4), comme l'export.
+- **2026-12-26 · S8-3 vérifiée sur iPhone** : checklist validée par Johan, PR #58 mergée. Le premier lundi avec un rythme changé reste à voir.
+- **2026-12-26 · Export et suppression du compte (S8-4)** : un seul fichier CSV, et révocation de l'accès Apple faite avant la soumission : décisions de Johan.
+  - **à faire avant la soumission (S9)** : révoquer l'accès « Se connecter avec Apple » à la suppression du compte, ce qu'Apple exige. Il faut une clé privée Apple dans Dokploy et redemander une connexion Apple au moment de supprimer ;
+  - CSV pour tableur français (`;`, virgule décimale, UTF-8 avec BOM), une colonne `type`, sans les éléments supprimés ; un texte qui ressemble à une formule est neutralisé ;
+  - le fichier vient du serveur : l'app envoie d'abord ses changements, et prévient s'il en reste ; il faut du réseau ; les photos n'y sont pas ;
+  - le fichier est effacé du téléphone dès que la feuille de partage se ferme ;
+  - suppression en deux étapes (case à cocher, puis alerte) ; le téléphone n'est vidé qu'après la confirmation du serveur ;
+  - un autre téléphone connecté au même compte perd sa session, mais garde sa copie locale jusqu'à la connexion d'un autre compte ;
+  - écran « Mon compte » sans maquette, ouvert par la pastille d'Objectifs ; la déconnexion y déménage ;
+  - la spec se contredit sur les sauvegardes : 8 hebdomadaires (56 jours) mais effacement sous 30 jours. À trancher avec S8-5 (politique de confidentialité) et S9-3 ; l'app ne promet donc aucun délai pour l'instant.
 
 ## Rétros
 

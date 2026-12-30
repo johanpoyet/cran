@@ -21,6 +21,7 @@ import ProfileScreen from './app/(tabs)/profile';
 import WeightScreen from './app/(tabs)/weight';
 import AddSheet from './app/add';
 import NewFoodScreen from './app/food/new';
+import AccountScreen from './app/settings/account';
 import { countPhotos } from './body/photos';
 import { clearLocalData } from './db/local-data';
 import { useLocalDatabase } from './db/use-local-database';
@@ -130,6 +131,7 @@ function renderApp(initialUrl = '/') {
       '(tabs)/profile': ProfileScreen,
       add: AddSheet,
       'food/new': NewFoodScreen,
+      'settings/account': AccountScreen,
     },
     { initialUrl },
   );
@@ -185,9 +187,10 @@ describe('navigation guard', () => {
     expect(screen).toHavePathname('/');
   });
 
-  it('signs out from the profile tab', async () => {
+  it('signs out from the account screen', async () => {
     setSession(signedIn);
     await renderApp('/profile');
+    await fireEvent.press(screen.getByRole('button', { name: 'Mon compte' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }));
     expect(clearLocalData).toHaveBeenCalled();
     expect(authClient.signOut).toHaveBeenCalled();
@@ -198,7 +201,7 @@ describe('navigation guard', () => {
     const alert = jest.spyOn(Alert, 'alert');
     jest.mocked(pendingCount).mockReturnValue(2);
     setSession(signedIn);
-    await renderApp('/profile');
+    await renderApp('/settings/account');
 
     await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }));
 
@@ -218,7 +221,7 @@ describe('navigation guard', () => {
     jest.mocked(authClient.signOut).mockClear();
     jest.mocked(countPhotos).mockReturnValueOnce(3);
     setSession(signedIn);
-    await renderApp('/profile');
+    await renderApp('/settings/account');
 
     await fireEvent.press(screen.getByRole('button', { name: 'Se déconnecter' }));
 

@@ -21,6 +21,11 @@ export function useAuthStatus(): AuthStatus {
   return settled || !isPending ? 'signedOut' : 'loading';
 }
 
+/** The signed-in user (cached session included), null when signed out. */
+export function useSessionUser() {
+  return authClient.useSession().data?.user ?? null;
+}
+
 /** Id of the signed-in user (cached session included), null when signed out. */
 export function useSessionUserId(): string | null {
   return authClient.useSession().data?.user.id ?? null;

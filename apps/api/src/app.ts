@@ -13,11 +13,13 @@ import type { Logger } from './logger';
 import { requireSession, type SessionVariables } from './middleware/session';
 import type { OpenFoodFacts } from './open-food-facts/client';
 import { createBarcodeLookup } from './open-food-facts/lookup';
+import { createAccountRepository } from './repositories/account';
 import { createFoodRepository } from './repositories/foods';
 import { createOnboardingRepository } from './repositories/onboarding';
 import { createProfileRepository } from './repositories/profiles';
 import { createSyncRepository } from './repositories/sync';
 import { createWeeklyTargetRepository } from './repositories/weekly-targets';
+import { accountRoutes } from './routes/account';
 import { foodRoutes } from './routes/foods';
 import { healthRoutes } from './routes/health';
 import { meRoutes } from './routes/me';
@@ -98,6 +100,7 @@ export function createApp({
   v1.route('/', onboardingRoutes(createOnboardingRepository(db)));
   const foods = createFoodRepository(db);
   v1.route('/', foodRoutes(foods, createBarcodeLookup(foods, openFoodFacts)));
+  v1.route('/', accountRoutes(createAccountRepository(db)));
   v1.route('/', syncRoutes(createSyncRepository(db)));
   app.route('/v1', v1);
 

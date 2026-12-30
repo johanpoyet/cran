@@ -307,6 +307,36 @@
       "carbs": "soit {{grams}} de glucides en plus"
     }
   },
+  "account": {
+    "open": "Mon compte",
+    "title": "Mon compte",
+    "back": "Retour",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "email": "Email",
+    "export": "Exporter mes données (CSV)",
+    "exporting": "Export en cours…",
+    "exportHint": "Un fichier à ouvrir dans Numbers ou Excel, avec ton journal, ton poids, tes mensurations, tes recettes et tes réglages. Tes photos n’y sont pas.",
+    "exportFailed": "L’export n’a pas abouti",
+    "exportPartial": "Export incomplet",
+    "exportMissing_one": "1 changement n’a pas encore été envoyé au serveur : il n’est pas dans le fichier.",
+    "exportMissing_other": "{{count}} changements n’ont pas encore été envoyés au serveur : ils ne sont pas dans le fichier.",
+    "errors": {
+      "network": "Impossible de joindre Cran. Vérifie ta connexion et réessaie.",
+      "expired": "Ta session a expiré. Déconnecte-toi, reconnecte-toi, puis réessaie.",
+      "unknown": "Une erreur est survenue. Réessaie."
+    },
+    "delete": "Supprimer mon compte",
+    "deleteWarning": "C’est immédiat et définitif : personne ne pourra récupérer tes données.",
+    "deleteDetails": "Ton compte, ton journal, tes pesées, tes mensurations, tes aliments, tes recettes et tes réglages seront effacés des serveurs de Cran et de ce téléphone, avec tes photos d’évolution.",
+    "deleteExport": "Pour garder une trace, exporte d’abord tes données depuis « Mon compte ».",
+    "deleteUnderstood": "Je comprends que mes données seront perdues.",
+    "deleteAction": "Supprimer définitivement",
+    "deleteTitle": "Supprimer ton compte ?",
+    "deleteMessage": "Toutes tes données seront effacées maintenant.",
+    "deleteConfirm": "Supprimer",
+    "deleteFailed": "Ton compte n’a pas été supprimé."
+  },
   "reminders": {
     "meal": {
       "title": "Rappel repas",
